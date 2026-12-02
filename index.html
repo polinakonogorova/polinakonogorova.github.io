@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Полина Коногорова — Web Project Manager / Product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Dirtyline';
+    src: url('data:font/woff;base64,d09GRk9UVE8AADNwAA0AAAAAQeQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDRkYgAAAFEAAAKV4AADDJCzfi3kRTSUcAADNoAAAACAAAAAgAAAABR0RFRgAAMHgAAAAWAAAAFgASAKVHUE9TAAAwkAAAAjYAAANiyjXB2EdTVUIAADLIAAAAnQAAARYMZgzrT1MvMgAAAYwAAABGAAAAYDBqLw1jbWFwAAADZAAAAaoAAAPeRtFHZWhlYWQAAAEwAAAANAAAADYgXs2GaGhlYQAAAWQAAAAfAAAAJAemAzpobXR4AAAB1AAAAY4AAAKSWF4JUW1heHAAAAGEAAAABgAAAAYApVAAbmFtZQAALnAAAAHzAAAERdwWVblwb3N0AAAwZAAAABMAAAAg/58AMnjaY2BkYADhhLtLjOP5bb4yMDO/YACCe94Ri8D0akO///v+87JMZl4J5DIzMIFEAWUuDOB42mNgZGBgevefjSGFJfP/vv9qLJOBIqhgCQCfDgbmAAAAUAAApQAAeNpjYGGSYZzAwAqku5giGBgYvCE0YxyDEaMOAypgRuYoAAHDAQYGpjtM7/6zMaQwvWP4BRRmZAARX5j2gJQwMAEA1HMLzAAAeNptkTOgF1AYxX/3e7bf+yvb5pJte8m1xClsmVtcs2vJtm3bbom3kzn8Ls/5Lg7vAMC1Erlgi/wbW+q9VRbpJFkvoiykfgQxVkrUEFW01oc4e0KGzSbgZvr3boZ88/0z6+vfRPUhFLURM+8P2HhCto5gVAm/zcaSZENJsA2Uj+pHcvQgou2lP2wjtfaIglaXYjaN4laEsJUlYBflHePvG0SsCwWsKEE7qrNuk+w+Udj2kma7CbrXFLVW2usgVpLlXhDkEtVcGfLcXa0dln+hdFcJ2mmRREU3Wn1B7T9TjZGUdR/Jk19eUmwwWXaHAJvI7waTGzWJPPnjrIe0Y+XJpLi7Thrz1JegtmslwiRZGUKsJI+l0jxRrVfS3FeNXO2/0j+d1fotsthLkB0UQrgb0l0V10VrEI1YQiVrSkk2EnR5pLgQKdwhxCl5dX/Vy2A/Oaas/suP3H7DKaPfiZrpL5jy+Qdl8zv667j/8TUz/b21+hMuUU4I/1B9punfTTn9F/37H1SnBCU+AyMOo28AAHja3dJDYB1oGIXh52Js27Zt27Yn5hixNSjj1O2m5q5ud7Vt246TTbnu++Pj7hyEml7wRgFwuZBAY31i8FQIEHA4go6FkJe84VVves3r3vK2d7zrPe/70Ac+cp3r3eBGN7nZLW51m9t96Stf+9Y3XvaKsBOc5FQnO9NZznaOc53nfBe40EUudolLXeZyV7jSVa52jWt97FOf+MznvnCHO93tHve6z/0e8KCHPOxJj3jUXR7zuCc85WnPeNaLnvO8F3znB9/7ET/52S9+kypLngL5ChUrUuJf//tPG221104HHZUqV6ZClUqd1Oisi0MTIcaxUO3QJEiW6VB0cziS/C7RH371l7+l+FO6DKTJkSsbkaIRh1jxIEo4MAw3u1rYyThDql4GGWasiWaYb7mNdtivNjg+OCs4Jzivthac4ermzRHGm2y2RVbabFf95rjWzUDtdmpH1w6sHUJtH6C2F9R2Z3/7/W32/yMArgfMwRLrbMO+wIkEzjxO/JYgUZLkRtelSmtUKFOW7EaN8vwjX4FCRYqVKFWmXIVKVarV6NTouK4iRdUBEmuSOgAAeNqdugdAFMn2N9rD0D1jtbbutI0wAz1kMGFOKy6ImEURIxhRiQZcRTCgoqDCkBEQsyIYUTFhQsScsysrui6617hBXXVPz57x3leDe/ef3ntfIHRX+NXJVV11ulWMrQ2jUqnkwJg58QtmxMyK6NQ1MHzB3LjI+AWzIzq279ixbUhElBXRXnFlFDeV4t6YUTxsFE+1Ym+LXzVWO/6r2vFfTRxtVzuqd7Hwvqny8asKR69gHdNYpdI2be4ge/v0XHis9vd5s2La058vt8AAn/AZ8X2sl8C/Lz5z57bv0LfhOjpiztyYuFnOHXwo+G/RnP+zbM5W4Zxj5jqHO8fPCZ8WMTN8znTnuEjn/0CPiJ83LSbOp0/c7AVzYqKi453He08d3/LLuCkL/ifQufeMGc4NyLnOcyLmRsxJiJjm8//HnFrm/6eboVZbpWJUDOOqUqUzjDvDeDIqE8N4MKoMG8arOfNVIyZAxQQzTKCWGapihtswQQwzUs2E2jBjGcaGYZypexiGUzFqhmEZJpphGtkyTRlGYJhmDOPLMN8wTC+G8VMxSQxjsGGMDCMzzHiGmcgwExhmEsMsVjFpDLOUYVJUzDKGWcEw+xhmj4qpYJi9DLOfYQ4wzBGGOWjDHGeYShvmBMNUM8xJFXOaYU4xzHmGOWPDXGOYyyrmBsNcZZjrDHOBYW4yzF2GuWXDPGCYezZMLcM8YpjvVcxjhqljmNUM85Rhntgwz1RMmQ1jVULDEKYJFfqtqkD1wEZrE2HzXh2nfm2bzfZgz3Ch3Hjunma25ro2UDtbO7eRc6NHJJ0nfDF/snFEk/5Nvm+Cwv2mfNNJTe81a9msoNmnr0K/ytHZ6WJ1CboXutdia3G6OEtcKT5v3qR5s+YBzec1P9z8kSRJc6Tj0vd2/nbhdtPsUu3O2N20+2eLAS1mtbhuv8C+1qGTwxOHP/VR+iT9Rv0B/TODrcHe4G5oa+hpiDLkG3YarhvuGZ4Z3jqyjh6O/R3HO2Y7HnW85Pibo9nJy2mwU5hTnFOKU6XTXac/ZRvZTR4gz5fL5T+MrsYQ43LjBeMN41Pjr84aZ3/nIOeRzpOd5ztvct7lfNP5octXLk4uni6dXAa6THSZ57LV5Z2L4trI1d61g2t31yDX8a6LXfe4HnK94Frr+sZN4+bq1sotwG2Y20y35W4l+EywPBYwR8CLwmgi/DKuFhzBa39x1vrn0PLe5YxE3eMDvxaD7uCBh7nghc3AIP58GbTmBdKCWQsHBerHFw49Jos/3K6rhG/B27DvtxnYfZYxBodhI1CvGqql6LTwk7vPZIIqeyk6hvUZ2BLbj5l4jXa8GncbFtauC8lZaEpJnJuTZn/u3PnfZ1YEvsD1OOocGqxjL6Kbok+Gcj3MxbjJwbIplxUf3T6TBbH7YbD+6pwP2EjORK/uqHc3hM68W73OCJOwi9Qd/cdhGHYqiMQiewi+ASfhKfgZhXkm8MG2BfBHYR041FzX7dsHb8AVnUAWI0GE7ZK4fdagCcFjsrVihAl9WLC7Bu1h2ivjXu7F7DxkWum9l8aPj5kMPbKj5JXLM1IM2Bf0mg+rXpeBjR406Fjvt1sWl0AUl50BQev1R+e9dJMXkBVZ7KJvFw0fog8vHHlIvnMKhkILw6G9SQMzjVk4hEWBK7uw82r5NS025YQRGeuVkeDy8KKuCJyhrmLxarFAVCKJeBgCYFcKh0NR4z/GxQ8agSTDdc1PuVe3bDOIyrtUjINmhlVECCC6bBiM/iBB2wdpI4h4J1f8YXJ7Ij7L7UjEu7ntiPg0twsRf9jSgdCOrkSYgMZC5QY43D+vWgOO8HqfWkk2+0sr0tkJxbOHTDK0mw4tTNjC6DbCG91NRtyTBuF4X+lkKNRg4RqMh3lwXQ9TftlcIv+cglOAGA4Vnj1yddGFRWVGodIEPbB7oTITXO+e1VUeUGygjZj00LxIWjB7YVB//aSi4Er5QRXEgLPhyJEZfY1ZltEsqlK/HRM1AQKzI+QVyzOWG3A4uGloTL3bAY30JiWCPTH3V1RT7zv7otjSMH7Wzaq1xguWkZJYNb3vuCEjcrRikgl7sND/KpTDHehuRHtOmJFR+ACMMB8cIgufXtTlrlFU4Cb+VmEeIv1nD+2HkdRD4pNDJxMGZRqxHeeDMXGDxtHIcKDKPtB8eL0VbIwmpT/b4GHxtwVEfAIv0FPKsrRn3TNT4scZcN+3KU/SjNBu9XbwBw/YrxUWplffBIdZBXAS7PcV6nL3JRReBwP4gquYkSzeSK7Ml44v2X716MvvkFD+4LHy5VFjJuUCNm23UjYnk/EB9i38hbtzPAM2n8yPd5fTLT3YHmOXTPUaC9qzoXIuB02gKQs30GDx01CSa5YsXb2ECAnp12vAAQyXwFSoy/6br4sISrlSJoF75+1oI1upc6vTMnIN0L0wJBsshprs2WhPHX4OayQRi5YszV9C8rLY/yJlu0UfDlEjuWWxPcIyp7Yc/fF0qJzNAQdadveeLRsOG25O8074zli5tOrQttK0XPvUFctXLJ1UDIb2hhHDx0ZMM0KRBg3XWGH7SuiObgkKu+EXcOlwpf62bvXqnRVwBlp1grZion+dOUFaGLcwaIB+YtHwI/KDGgizhkzFor5GMc4/cygLbe5y1rCwkcWjyX9HRtytqmLjWwQJ++IczoTdWdDfgg4Q88a4mTuXMxedTUZolc5CW5+d2EhO5sT9yTtv7Ll74L4WW3C4AS9JF/esBylXjvGbNXDCsDFpDgJ0zyhWWhbtA+cHV1UbwPn0ati5HZoVqZV481Qp9MDoQRMMrWLAaELZiDbxLYONeDCFwC04+B21i3eDsa/hUG71SmrsV5pHOauz4JihOj8eVcbrHC6Zh6ppGGCgs7wxSEY6y5/l3dq47f1inE6neGXhhaM3F15euN0o1JnAD78pgO93JK2Dl4m60sIX4AETwQOdqXMnJiu97D6ser4GWumBDznbd7MsbmZAB+/QA3/hshcuzFpowNbwklZfeuIIahw/FtTg8ApGZhsvazKPVWecM1AyR4uiUIdS6oRxXxY/Y8Pil419WewBRyVxPzNw3qh+JvmtpnzPpotFsjCOCDgU5DXwDNq9L9ItrUgohCfbxF9gOPaS/rHvpydZwGuV3RpQbZh+ONRrO7LoapgQV0PnMF0sxY/UzUMH6CeVBFe/OwFFpofyC1MSGrBVmNbSSiP+gpE4jYNI0Et9sUmIb7r8SXPx/lYQc2ThyYxCRVcM7/M3J+pABx1gGbSifEOmS7+AI9JZ2hSc2IrzGvBO3IM6N73zkjlj5X4pMGjgykLrMjMSPDXArnq/AxrroTF2/A2lnfIuDka+ZIHkhUMb6GFYrcFRJuyyBHS4qAPaOqAD9OfuP2fFx9jnDxyH4YXL2YrtO/fsN6xdm5a21mhpoUE1OrLCjq0Jh8FRuZOogq+gtRqGZUo/ghbcUHO45IfvT2Jrh/ysEOg7iRIWsBc2vu7Q4SI0AnsWZmnuPEPf3zEEQwtS2H1lO3btMxSvTU9bY7RoNC7YghVgf8PapkQWqsrWw/pChQdXNbSDH6SF/YdNpc80jFeuaT6Awbp0pSvXWcsjTglaRlesatZ9XPw43Je38lGaDKqs+uMlYP9C6WWPdz/7SjjdFJG57MHL3HcnK8Djo9LaHrRcH/xt8YDQEXQ9FBR2MXlykDJygKKNYi3w1oU9bsGgvvoJRdbNwcswItZOJuKt6UQYSYTLYPMWfgZbFQT9pAZv800pLQc1yG2bdiCyJs6hNfK3l1T1XNvNoXD4Uhy7JM5/t/0gb0h1LT9dczA5zwG73AZVMVucXplWLVfMPLT4SP7d4pO3y8p/gg728ffQ8VTyxlX5efmrix+CaL8yD9sPw5ufbv/qACrLcGnOA7+68euOn7f/ftr7eSDkz46IDy+M3jQYmKxNHROjv4kIWoXtkougw0FwXZZlL3zCXsBWF5uj1utKz0etgX9ug2bAib9dADcJuKdpj4re7P7Zoah8za7i0jOhZ0eeG7x+/rKkhKVa8Q+/iViFg7CJfn4t+halykob7hSwuy+zqdz4uRMXjzJYHLjSvUdOnpBrh9clQMdjr35zeFxfDamzoR32BHv7IVV41C0YXbTib6HIL8V+pd5aGKuMl66B+tmeh4th8Axs/jkTD9bOy0vcnnS49vbP9y5VbF1rAnHpGq0Ac+OB6VoEv4ANNAaNDnjglf6gEpOUrbYHjuYVP8/8lGmPzVHN9szfZtFhY0Pn9PTlLPhxML60m+KYDk57d9nD/azT2T+FDB3vMGNqShHaGkxzkjO/NQwPRQabzdWLVW2hA459VgLC3SNV8t6dOw9tP5aaY58QMyd8wgy09cM4GLcI7H7ItN8N2vM/AjEeP1i5/4y+bM6+2LWy5Y4JO6EvK9R4nlHWgF63Btzdfv1tI2z+JD6GCuWk1PfkyyU/GA5CMbVbHA5Ez2IfmKIdNBl9vu6AO5WEo1ioF3/BYRbhFoTob++rfnRATl2N0WjLohE5aIWtoI0BmsHOf4CPkRKdallyHcL1JZl79u6QfzgbG7ChW3mYg3AovkxXcGY6SG/AQ6yATHOaVDAud8TsKK14e9GS6UtjDLHtV313xJiWGeoxe8Tm/ueLHN5tvnkOHG9rxQrfUNyIHTFIj82AtAHv6zc37tkvP4Ttq7JY9B6LQ7CNn6FvFog7oAyGQx/Q3R6J4vzFxpx0CIB4jwUYOAOn+jtA4Msz77NeaoVORHd8W9Z1hflN7DqAiF9/Q8QiPyJ29SXi6D703p8IcADynkEptGl7WVdc9bAMNoAoVomPzV8pr6Sk+Tnp7KX6+p6D9Tga92Nj9P1WFqs+QHNwADvorIfJWDoEbXvKbQcM7bsS1anYHVwS665dqvrp3f5LK/PtpwZ2bd8nHQesSIFp4PBUC3b14DURv9GjFNJ6gLc8MtUZhybPX7NgbY7DBhp/+WuA2W4Pb+ohXrEvBU+t+Hht/fh9frlaQTmSDY7Q+CeYtgFsr+hyTz0qg61gV1KsRJwUPyebG0GNBJGwE7utYjMyMjPkJaY+WOHcHXvMcRD/lfwJWoCB/nfXwzTcMxjZr+XW/YP6rEQ2FXuCe8Kj65dPPf9QcXlFHhW6c9uAdBxMhY4B/TMtODyDVhOwtx7th7fs7ymPSEUVhixbUDS/QeqE7auLwWaHPYSdegfjzoJXfIA9FWgkBv6CPeArE2SkQ7q5Oa79Hbtitn1ueuWV77Ycn+rwzP80/mqJ2had1fbUE1BpBeg1G9q6JpiDE3VjwAEdzHfEaDgLbySxAtOwJ4sMdqxsW20ABoYrHSz9txvzuNeQiIEl6IXqxScdVm4o3LJ/C4yCFvZ05EF8zEIgh58Uz493n148vzW12mHpM+yzM/nJyvJtG3ftSM+1R3XruYnR03LiHAoHQWqb3mOR/cYes2A/i705YSHRFWzbe2vUZdi/8/uH4g/J2YQqNpaIj5InEFrNIQJ0TQDSCnyUxr+CkLg1UVe+BkYeh64FULxOPJ0Mg8zLJS+MZt9/RLd+XxvzUtm9u/fV3tTfiL0RtlUeWbr1cHGWNu9gJY6AdoYNGzIy1xlDBqAKxU6dog5Pr4q/pBWXJqMN2iRgFbjmP3ljD92wKYTFgdPjrdAuD77yPzejJGhjcGFf3GdfkMZeKNhfD6Jh0+0sF+PEbhidSL1LFFulhz1ooOV8OpPYHsnJ2Mvghj7Hvh9j9LG8kkLTq65sMW6N3TajLG7BksWpyzO1QkrGGnOPIlUFiFAEvLrCTsk0B1syORDxvQSTToPh++9PowEn4eQxaPjmmzFggMmycCujAM5DErRL1EH+mgwIEl/BJi9ieaCZh81Rs2Fquna5cqBAMzULGy2cB821ygONpYOlhXQt69D6ypPaize2QreXevHdUm5YXJv+MjbmhMgVxYpTIZRt0G2HvtinTvmqSPy4XXGXAAt7cX2ypm97oK8/8uzh9fKhnWTxF0zA1gG4UsYVynQlUJNXml26Tf/rkPf4jSx+xBZIPDDMKP7y2OIkQWvroaLfBeidjt4L0T1gbMTsmal9TFohLmMN5Bc+KYSJIKm2QXPYCIJ6G+yUsM8HT+gAXV5lEkzm4Cr8yFqyUYIIDkNwIrsMsjRHk+71RJU+NMkHNT1GPz0NWtBlPJILNQJ4UPN0BO3yQjgLHE0LlB2EK+Aq3iyDnhK8m2ji/pOVVhZopmWhZtFcELTXNOK+gku39t43aQuxldIZXTXig6U4sYc35qNWK948aAeBj399ug8cteI+PKsRTlMFdhVeKoQHBarDDfL3Vx+G01b5sZlVAWhFNSjgUIIHLHAccHgAAnKQg0rWEsVBC3zNQjT3X3W5dceqS0mDLn0yNiyshYrXEF+s2wE2RZVQsUGsBtn8tXSHgxjMGYKNU4yQwt2Bsaxl2Of+MJgDFnodgAhw63kNG4/sPzMiwWhhl2lqYIJUf/58ff35kJ703N8zZEDXriHn62Vh3ZYEc8Ba1VlYqd6tzJLgEvcTRLMXOeiA3S21mJmC27WwkoND0A+cgYMy2XKWE6KWQFfwLQNzsa507WJoB8Hgs3it+HspJEnoudcbpkPs3t/A8178gfDNck3lmlvP9ODtlYve2NJrJXp3XtP/zGQ5PHFuRB/6UKTjK6U/tt69/92mQGcZGdP8QH9DQMJdYDKN4u/ogpXS6TPlMBCGnYgdEzo+FofhwFHlp2QBHLYkQOFWpf1W1TkY9BIGqc8pCyS0/7EDSCtk3I6FLMRxymJlAYsjOHBq/wKd0Kl9e3SSYZAdNNv4w44dG3tgM2y2oEdc3IIfoJkstCSqNco4NbyJIELvjOeQ+hxCnuv2QlMYDU2doamowFGFl7I0j37fQxtFVFehmGLEiZ+DYTYnfgTRBKpL4KQHd+T39ZRRf0yCkDqNqNzMPDl3oD5w3MwBsi8+kSCVNn68mXltkp/+m/CJfTNlIZQI0DTlk5L6SVX6Xhn2uxrEDALS7X7oki//zoE1WSXhiEUEwsEX7H4BnwoZG3Ft53Qe62JA97ZvwdsodM14rmx4rtpvldiZ7LcDdw5WpJ+FBBiihwVdrqK3jFM48LD8Ic1TNtznajOPzcFovdcyHIpds2RhKhGKqFkvPIfpz3sQdRzhYCCuyICBBuFdyqdvGnrGfdJteq8E/CFWQRP4TQLv12/BXYaT6ZnAsFjFYTga0BWjMRroHUI+PKoEmxKjmIQefyhGy8AO8GSpRqzCfsltFg4wYLcvknf6wvZCYg8CYc4EvLsRuACheAGacSZzMItN8QKGcUIsEfBAxhvlfaIKvK04CJD80sekBRravNW8PnsaeOOhjMpjehOUsccyKg/prdkqb0q84iG8oMTVDZQroDeHbljBQlMO/OGfLCUNwfCCpWgchW9ZAVpk7FQOQXPkGlaSHdBE6UEDYIMSsYLgfOpvwonl+cqTF5YnLCzjxOv/UG6zltvAa1ZTaYWVRBHgKzUUeBFcRNFNuHyzK2z87MrCQs6KQOlzR05wziKlX3wF3vCDVMeB25urIIELcgew2ZfAErhMxVeCgXUaGkSL/PV+45IGyAIY0ev1oU9KbkO4zHqvLqW+aDC5F4TDJDCAF0RDNBqgJU5qcElLjJbf21F3/QHu4PraGb3Ru60rutLY+QjeMsy3LJMU99cWd04YmkVO/iWWHxVrFwdd8AcWvuKwO/zEvtt07cpH/V8yyv8/MmL4F0eVgk4Nf76RMJLLU95bVQ+Gek6YmgKMkgxa3VXKaxo0xcbQWHwnvlJcwF8KDlsy1Hfomasm2eoSvs4FBkGrJ7fAVoa5+OMCcNefq15fbZLFdz+ZNoYN11sd6dDrBbbC5i0H4Fey+AoXwrND6KMXOmxJUD49V8EQZ7JO+SRBL8sna1Apn1jwfW6ZzAnhRPDP2GnulKgqUcao4RP1cBMOVJ+DWVhM71Z/FnkS1SblknqTHUgctIQtbD694RaWVnE0/A70n0VatralcmhF0CqMxt9ZoRMdbOWuxAcRYW8+SEp/kFSbKpRVFepNkCxl4gJWuQOSpTyTU8rhoQmWs5Y7KCnlJk6A9hlHlF2gMyVuSdRtA0EZBgINwxl2sIpGYIo1lMhnd07cgI3NHiyOp8b67MVaezytPcGQQoPzg3KPFSyuGcAo/0jU7QGCGrAV66GtF6HmzbFsZoHjxNumfmkE51DUC6CZ23wYvUa3FXTBYPvuivjnVmWRBOu5LpE+M9DegH4a6AX+EAK97ky8h419uvVBFyNsypcGcGOz5m2o0V/aeeXc8ZLJQ2JWzlo+Rxb/6GyxSyNwH72vg1Cz6ApsvgK9rulKasHnEhTcgb43xB+TSyBbwjUQhEbYJYNPJnsNfTQYgNHX4CDEgie0gzjI+OiM6egUO3LwoKQLxUYTXGBxCufa+2s3I90TovZue2h87/C+K0XymsUcJTri8OCfgT39HLrAVnQHF9yBa3AgDsFNMlSWS/ePVX9nksHJxKKThhIImBfydfug069k4RVdNoY9h67PwS9RlW92V8N+LzIa/Vhs3YFGUCh2ZdGzA5BlBET6b3juzJ2CrixIzz24GvBjPbgGsNhQQTtLT6mhW2wYKWzKOAVBp8DOetWts14bGkQUP69Tzs4mIir9wCWJ7oktU9BFOltRce5sReTIEZHW/4pzsoiw1NJpNjll9z+6hJqUTy1B2yZBsXkOBlDpSsrygAdX6P/TBnFz8lklT5qycfKOyfLkmOhRI/XYArSoheYPb6/fc1YW/ZJPTWVhOCdOSsb21vzosQ3nbulfakyPcH8620EDm7PYrzVDp06eFidjALhQUJsH+m3rj12QwWTKBhvMTmNRZeo+ABvroRFOly4PejjoXoiWsk6NmJIeaQjDXjkPKp9cPLTOKOBVJQ2yVQceHnuoPqCkpRNoitnSQ8juxQmudIOyPFG3Dmx6g6qmrgZsnP8Q38A7mCmNmbx0ZN9RJ8+ZZLThXO62ha7g8N2lt7L4GMLw5CJorj91fO0x+aFp/aSxerDhgPR9jA7IdR6Galmsw3A4tR+d9GjAmVKdebkvJ1gCrILQtf7AQ3GyuKVBFgGPYLs689I61YU69YXLEhrqv/5ZrtOMDjv8s1GZmUgBOQ2APHJZUmbOJ5aZCbTtjNIDTquAPaeuViZIV66wLc/9qrkSdOhgwP3796ceDApi343w1ARdmTrtfkBAACvMooEWVaeCZXVqWGZXB1G0hlEQ6YuRGOULUVS4dqnkPjfckz3NnXvHgoBNNYKlUyo1lrXMCe0gKphA1HDSZUuCap0yQ620NQ+LJ/jJo848qE61q06967iELr+k/tgg/fKHRqVG87BqeQ2tdmuVSqeugBet2DxyXKJd4NIqv5vsq6mpKuhltNRoeoUVjKbVH3/JBwq1MtlGmbw3D5N6cYr8eRj7kBNQYx60kS6hvuoSpZ9Uz4EIxSBiMVvPoSPsZrENJ3j4BhPf4cTSYh4BSXkrneDcfIgQQyzdbf9ShVYyLd2l/66sG2W5SQlSK5Pt6jT4J/jBn+DP1mksQRjF+moE57/6N9kpQRDV0AHWDvgT/fFPOg0FV/CsO0+NtE+qswT5apQgdBxOkgl1LKy1vYDjuf/iXPDTVEaUxGXK6zQ7Dqw/boSOiQSDhmuEZAJ+dMhlWCv9NByC5hPsqJlwYNEOOUkTZ4qIn6xHvwQC46l7OlORqu6qq+zummcEckIGxIKH6pBSqD4EsVIteALi4ofgrv1J0wvdEWGxH3pqBYvbPHKPWuZDX4IXlLfgFVuuK4bV1pC8RJvFyY+BY8Utj5BjT3DiZGo+cYsberECnlXelseC1xf0JXoyHs99QC+K+mDF9ESOYhTFXKUqg97qMsXsTSzEbFur21S7uVas2WRu5UbEehdiaaRsLwO2TFVaBrZl6lLFPI3gxb9obzwB7U+IszdS6kGmnV1fGDZyL0rqr5iM4zmxYsTS4QNlcfbgxRfOGQWLhEK5bsvBvJ2VFeJtkANmEVmsMBHx9mrSmWSA11IiLvBvTcQTyW2IuNC/FS35tyUdgJeoXgn+1rgYTdALeFeKB66c4hdb8dVW/BIrvpricTrw7mQmAX/oXfePqdBcXGQFnbKCFltBp6yguWDnTalk1eqWQusuZRBAVX7YgF5820qy3krytpXkbYr+Fjq5ERerlFY7hBDob7XE4wb8wlcUf3I2xS+KpviT0RQ/AyZGU+USo5eTEciXP/1Pr0a/P/iw4o317eg/kyPJ/8+r0b/ei4r/YlYRNHwujyJzCUQP/V+/FcU+xR4kgOSCFwXfviw+rmhPIQMo+M4ACq6/TMGPb3cgtKMrJXAZk4pdKR74cop/cll8YsW/teJ/tOJ/s+KfWPFPKJ4CsKbYneLza//9tvbH2tQH42pnjCBi3Vnx8XU6+ucAOvqRKx39poSOriu1crve1QrAizVu9H7XhYwjEGUO8SADyXEaRkDnk7hlIgEfc4grbYPO5ePJU3OIOy2frNUBUzsROvrUirkTySPzQkrisguBR4vJ4S8p/NbQe+BG8UHy9/8ti/8iOYzQ5slEvJk8nYi3GGXAZm8SSHaA1ygCrZVwDzKSvFbCXWkbuJaPImVKuDuZQYqg96dfT+eLb+u/pnao70k2KjOs43bV6kZWUo4tzuQX04j52IBRrBilJ9mspFujpBNVaOgYsuegBy3Wg1cuETsNIGIXmg1d7UfLvkQc0Yfe+xOx55yDrhQE48rHEJ+D7rT4rLYhhQpelPqx38TW/nRkL386NMPfj9AqHTzYv4+11J9410nDaKnGhbQkp8BrMIlX8j1oeTDpqeS70gJ0Lx9M0FvJd6cVXb4yDu9Cb/GdPxFfYXtlozdtPV2rAk/KS+1P0Ec54UYaiDXMdmhtDXJrR0vl+TSykLwCr/+Sn3tSk03Ef9aMpXFXM4HQag7BG6es6xQ0pVP98V9HV2hFQx6M/1fnV9hs6RZFphKYZ/b2IP2saqpKnUlvAr5mb1faQFWkR7je5K3Z251WT9fqSqHpK+v6ZelNXpuD3aiELiSWxJmXexCLjSe5QynUOBMI7Ea4rublrg2NMKT8W4JtzcvdG6r3anUba6dA06Ba8VUDUHyHncy7Ka1/uJCV5Hfo/f5/fZTDHeY4bxJK4IBCRe/eIPo6ejDrRWC+QmXvbpX93y2dFW932kKr0AZ6Q0va1Ebp5E2bqEa00YdqBN7vxT8HEfBR/tLKev5WXnwadlFnpfJeLB9ExPGKM3yKJ+EE+ilxHuSo6YPZQBkfBQGqQVAPIdBEiXNtaM8qn0JqlDj3hopTrY5iTlA2dSCIH4eQE8oaysXiQhZ8sRlEOhMlO4hgc6XAlTZajQTBtaOgaRi1krWHGmmiUvXFSPM3mYdnnMri0CtD85yGA19XtP5M48a1ZVt2NG5iDm2uPJYqRCbe+lEUyxBGYHSMkfFk2jDtmUBmKLOSOcw8ZD4yf6raqIappqsWqUyqDaptqt2qQ6rjqmqbnjbJNvtsDtncs3lv84fNv9RqdXO1m7qVurO6l7qverB6pTpbXaG+pX6ifqc22zK2GtsmtkbbDrZDbWNsz9veZB1YmfViY9k4di/7jH3FfmQ/cyrOm+vHDeFiuOVcOreV287t4Wq4+9xL7j2HGl4jaJw0bTQ9NYM0oZpozbeapZoszTrNNk2FpkpzUXNH80jzXPNOg1pbLa+VtEZtS20nbS9tP+0w7VhtuDYamqr5n+2GEcE6P+i85aXHwH15ZrvRhi/bni3WZDxvDpZ4qawKhJ6l1dqdmjlhKNR9G6oVPOmm0OON0mcnP3b7rUnnDGAEI2Sca2ucVtJpwMTBOavsN5UUZK1PP71yBsb03TRz9Yoz2/8o/fkJ5BQ/0aLNHolXniovJGA3jKgMdW6JOnQxjB+75365MT2bpa+uB/fVT9w29NQ76A/bTd/L/Jr8lQuMq9DLshon4FK9X3VnaPQQbCEcbn2Qizj0tHRgeZw+uCfuR4NhcuKuY1nG1TAIutyHr6G3lgcvdjzHX4M+WAxO/bvERde0qhmVm20/f6upIGf9uhqYM3sMchM8ccQ6VIFf8KszoP09XcsrZeZ4aUzpZPoxgncvEE3obER1fMuxOATOLj2dblyh4Z9gMTqPgWkyiNM/rdsLxkqc9sBwpOjiMSMfgpc3YxRuVEzfXgU/Iw+286FRy19bAqf4Qzf+9XTojGICxL6GQOgMbDFfbXofXaPnby68snC7zFsPwHRSN+MbUm+8qpRGrzlK8ZTCwmbNHR2bnrwyZslobcSyMAxDV0PXJGgK6mwjJBbBXugOEXoQWlf3xzgswFTctWzbsh2pMg7c9g10rP9Yc+OxaecwbTYXWef1IbBdD7drOBsGD9diyw030AbcDOACk6AfzFhtzCw1lRToLfbdJH7l+zMQCe3m/77U1HIiDvcJQjIV1au0u1de2f5ehpHWfLc3OBue/DQWbUcnhsZOMJpej/qEUj52LBiFMVlIQ9K1rN1CF3nuDHYk54kcC8e4fwDHYhRHWbaJhOnJkPGmzmFVHg5AmeXfqwcRPjh0DDoYJoXtub/HmJ7DLpq1aHCgfsLWoJPHj588dVTmu2Gb1tgXffV9Nnd4DJ1ADTVQclQ2zc6ICdfz8DyC8HFEOfzc8jXHzyWX+Dis6YSHUSzSdlqdcKueQgaHFcGSQnj1w8LSj2t4H9Kwa83NoLlG6x//GwiKEzSTeUU0p0h5Gh6DzCmJ/Lp/57Vc/8pruf6V13LFSfnkS0brbUNGy6sho+WFrl+eJjKvos9AtT/h4WvzUAkFS38OQTmYC7/rlf602lODi7E6HxL01ijQcchYBjgrA1haBM4yhT2Py6EpLD/P8f/1SzU+fl1SScm6dSUlSevi45OS4mW+7q+zCf/lbCF82Wbyrx7sTlvLzyBQ2bBzqLHuHGp6En4Obfkv+w1+JlF8v+wvk627V6YNEZOSWxGxKrkt4XOJ2Nq6MbDuC/xo2bor6EPv/Qm/GOsiWqK6ULsRxwEBBYjhFohscGgY6qkzd93eY53ti2YvGjZQP3nr8JPHr187cVQODMctllGQZgD5NvSC7EfGOBwXiZ5/4MDrqFoRiIfWavnu5K/HFf/9SYiFNobcQpOp2Ngde6MvXsK2+RGYZw+DgFPcoA66G++mgC6+YEzO3FXTk2ZpA9ERLwThcD2K4DTqBjAPnp3YK/MDyXjCq6zbP/Ukwo/LQnXe4fvXgd2dCW3R7xAk2gfnROcEZGpnoj9umlxonJJ1dzHYGL67vXbzRiP4gA+76UDRoSPQBtvVg4+en0TEeh4mxUowHqYsW83OnBcTMdWATb9r+IQGFmjuP8c+wOB4nFKYwlZs37Xb+r1Lelqx0WKvQTU6sfwr0D1WeoBXnXZHzZG0c4asAha9uC7o/a37FCPmeJVaPHGUIWzeiUNAIARiLwBn5OlTdArh/9OTlu9HepDm9b0JH02WEztrstSaOcRlHDZkEptwJeDBQjcOW76Rbil9blr6sLwyyzxNCls7a2DDh1jyXx9itQo24qEUws8iJrKaSKHlsVVV5eWnqmLLw8JiY8PkMru9W7fu3bt1XgxvccwAAQJBUJU7k3Kolv46RfPWjc23hK+D9u7vUJOpzcRO/dDewzBu5p3qtUY+kMwhfGcSQnhpadKq+XPmb9gsT+MiS2PPHy/bUsaDN1yQlK7PLV1huvV24HMwL3U5H/KUvkd6Wh9yvmuXkJCuMv/31or/e5/Mb5l9AvqC466dedvOgusNPokI1lMszauUQmvrKZbXtA6bYk0m/Fz/GAxGXvNz1WFrGqJ116/RWgVD18etG1IPU1ob+Uxs0Rv5doZJs68eL6Zmx1UfoPPbYlBBDbTh88mXpYGXLF+SEIpsHsbyY9YoheB189qCgoJEHb/YMHXZyPAh64ev/5Y+Lv6aaDxm08QNPP8JHtSpeC4Eh7HvufNAB0fPmxcTM2/rPlnQYH8wYmMYIvPUyqoSZ1JiR5cKt8+dXM2daNxk7DLbHleVQjP+SNGFYzfox247jLyEtsgAywlfclj8Ka9V2yrk2EyW//tlCf8A7J5OPRBzSOa3JMAPb2DgGxWv/GlOkDDia5Y/C04wvOSAzP/78wq6vEDnOjWk8P9+t8KnTHq0LE4v/D+ZQgENAAB42o2RBXLdMBRFT5gzDOVX5o9lZmbusPKt/HhiGslhWEAHu5XuqBvoGuooqhtOxnR0H94xcLgjoQMAuMUvzx0cAM+d9HHQcxdXWfDczRHw3MNIqfdyiB+e+7jLH8/9HOCb5wFGOO55cI0+tIaH13CRXfKo07vo6B4AZjt+e+7gSud3z52MUvPcRdJhPXdzo+On5x72l3rvGr2P5bJPP1c6LnoeYD93PA+u0YfW8PAaHuFJyaMU+qPQ5HNRmGhpXnmk5mw6ns9lWhq1RkM+6PZUpMwznQRGyWs1FYWKD2jaTBGhMDxDkxAUpBBeo1wkRE3keWZvVKvBv/42nwrCtNJK42oUtnRi9RdtbJgmUq/UarWbN8tN1i6yssfFYo+bK3DzyaurjdrDNJszYXsilzOts6uLjs3Jfx8fVwfJ/SgSl2fFaKvNtA4qO7kNrSjJjQp0rMykpOObezJBXlwZlhtUiysgxJAz50wnaCw5U05PqdAiJabqoi00CRbNFzQG63IShDoVau66WVyPNvVscqVQFXNYUsZdLEPToEajuC76n3KzVG7yhFdcdeeHpGTMYQhpOwfCGVqcRcp8YYw5ZIvZwkfWOhLuExWXrOln3Uljna9pNAGVrXpt62TtJqHrpxByDIoATYwqeBJxVXvY8y/KZr6AAHjaY2BmAIP/cxiMGLAAACqDAdEAAAEAAAAMAAAAAAAAAAIAAQACAKQAAQAAeNpFUAOsnlsQnD2//yTXtm3bvjd+0Q2eXdt2Gzasbdu2bdtug+J0cqp8Wc7s7H4HAsCNLLRA1TW0/QSPDr/26IQQWAFAa4P/yAXq/z+7dYKH8X6AwemNWaHgZKSpU6xA3f8wAPOwAuuwBbvwAM/EKh4SJjGSJAVSJjXSJO3yi/wnXaSfDJFRMkEWyRo5JGfkmrww3zv5oNwqSEWoItWu/lG91Ag1Tc1Rm9QebvFAHKL1M5Twnjo9GW72MuBk14cWQisjWq5foZqxRr9DrX5D5mEoWImG0QRBxPgHehfEzLvYWYZ0fQMZZGfRsqmQQ8ulQoF+jHq913BDYYODPgBVnFmPEH0XEVRT5oZANMNCViFsrNxUFnjrK/TsEXFwykmOHxUE0aAnfpA+nDpW2PRu1ndNFWP6TmoobrpiNglvPMCaXWYnjW4cfZLeRJ8MD25w8HpP/YJ/cR95+iGq9Gq+w2a+wUQo8A+Y7YQNJVQp16+JbyP+lN1DUKwOMzsLRf0TzPZyohieZD5n9QL1nBJmT4x/CwsyieawW8Jo4dR2FOp5xB4axhrYkalf8ppLKGCs1KdRzcgdcBLZT+QK8oiWcXOVHkr0Ku+ZT8YQ6lWRW8uZOjL4svoWN2xh9ZJVuX5I9htT2YndI7aLmhfNhhqz5RaE/hlsxGcSH0v8FvKM4jrzHl7M7oLa8EM6PFk9YN/F2gbAATcUuyHcEIZI+CCGXwASkYRA8nMQjHwUEylFA+I+A9ef8dIAAHjaTY8BB8JQFIW/e/da7W0bhjAkIcAUJAkkCQECBANggu039LfX81wM5zveefdwLwJ4zvzQ++P1puq78csGBzBNJIDiZm8JWpB2XT+yj2yHQE6R12E4HLlFPgEFZOaCzpgYHZ6ahp3NbO2nNb9Y/kEpSEjJKG2TJSuECgmu5BQIgkfiFRU1axqEFCFDYi9HcNb1aFQZm0pI/hpJFVkAAAAAAAABAAAAAA==') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:300;
+    background:
+      radial-gradient(65% 33% at 50% 0%, #333333 0%, #000 60%),
+      radial-gradient(50% 30% at 92% 12%, #4a3a24 0%, transparent 60%),
+      radial-gradient(45% 28% at 5% 95%, #16232e 0%, transparent 60%),
+      radial-gradient(35% 23% at 50% 60%, #1c1c1c 0%, transparent 65%),
+      #000;
+    background-attachment:fixed;
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:#fff;color:#000;}
+  .rounded{border-radius:9999px;}
+
+  .footer-pixel-zone{position:relative;overflow:hidden;}
+  .footer-pixel-zone::before{
+    content:'';
+    position:absolute;inset:0;
+    background-image:url('https://static.tildacdn.com/tild6236-3330-4034-a565-396435623962/image_1422.png');
+    background-size:cover;background-position:center bottom;
+    opacity:0.14;
+    mix-blend-mode:screen;
+    pointer-events:none;
+    z-index:0;
+  }
+  .footer-pixel-zone > *{position:relative;z-index:1;}
+
+  /* ===================== LIQUID GLASS ===================== */
+  .liquid-glass{
+    background: rgba(255,255,255,0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;
+    background:linear-gradient(180deg,
+      rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+      rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events:none;
+  }
+  .liquid-glass-strong{
+    background: rgba(255,255,255,0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border: none;
+    box-shadow: 4px 4px 4px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255,255,255,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass-strong::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;
+    background:linear-gradient(180deg,
+      rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.2) 20%,
+      rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.2) 80%, rgba(255,255,255,0.5) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events:none;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero-section{position:relative;min-height:88vh;overflow:visible;background:transparent;}
+  @media (min-width:861px){.hero-section{min-height:124vh;}}
+  @media (max-width:640px){.hero-section{min-height:auto;}}
+  #about{padding-top:45px;}
+  @media (min-width:861px){#about{padding-top:130px;}}
+  .hero-vignette{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 80% at 50% 30%, transparent 40%, rgba(0,0,0,0.55) 100%),
+               linear-gradient(to bottom, rgba(0,0,0,0.25), transparent 30%, transparent 70%, rgba(0,0,0,0.7));
+  }
+
+  .hero-title{
+    font-family:'Instrument Serif', serif;
+    font-style:italic;
+    font-size:clamp(46px, 8.5vw, 128px);
+    line-height:0.92;
+    letter-spacing:-0.02em;
+    color:#fff;
+    text-align:center;
+  }
+  .hero-title-wrap{
+    position:relative;z-index:20;width:100%;padding:118px 16px 70px;
+    transition:opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+  }
+  @media (max-width:860px){.hero-title-wrap{padding-top:96px;}}
+  .hero-title-wrap.pre{opacity:0;transform:translateY(24px);}
+  .hero-eyebrow{
+    text-align:center;margin-top:14px;
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    color:rgba(255,255,255,0.55);font-weight:400;
+  }
+  .hero-lead{
+    text-align:center;
+    font-size:13px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.55;
+    max-width:420px;margin:18px auto 0;
+  }
+  .hero-head-wrap{
+    width:min(46vw, 40vh, 340px);
+    margin:12px auto 0;
+    pointer-events:none;
+  }
+  .hero-head-wrap img{
+    width:100%;display:block;border-radius:28px;
+    filter:drop-shadow(0 30px 70px rgba(0,0,0,0.65));
+  }
+  @media (max-width:640px){.hero-head-wrap{width:min(62vw, 38vh, 280px);margin-top:26px;}}
+
+  .hero-nav{
+    position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:50;
+    white-space:nowrap;
+    max-width:calc(100vw - 24px);
+  }
+  .hero-nav-inner{
+    display:flex;align-items:center;gap:24px;
+    border-radius:9999px;padding:10px 16px;
+  }
+  .nav-links{display:flex;align-items:center;gap:20px;}
+  .nav-links a{font-size:13px;font-weight:400;color:rgba(255,255,255,0.7);transition:color .2s;white-space:nowrap;}
+  .nav-links a:hover{color:#fff;}
+  .nav-right{display:flex;align-items:center;gap:12px;margin-left:16px;}
+  .nav-cta{
+    font-size:13px;font-weight:500;color:#fff;border-radius:9999px;padding:8px 18px;
+    transition:transform .2s, box-shadow .2s;white-space:nowrap;
+  }
+  .nav-cta:hover{transform:scale(1.04);box-shadow:0 0 16px 2px rgba(255,255,255,0.12);}
+  @media (max-width:640px){
+    .hero-nav-inner{gap:10px;padding:8px 10px;}
+    .nav-links{gap:10px;}
+    .nav-links a{font-size:10.5px;}
+    .nav-right{margin-left:0;}
+    .nav-cta{font-size:10.5px;padding:8px 12px;}
+  }
+  @media (max-width:400px){
+    .hero-nav-inner{gap:7px;padding:7px 9px;}
+    .nav-links{gap:7px;}
+    .nav-links a{font-size:9.5px;}
+    .nav-cta{font-size:9.5px;padding:7px 10px;}
+  }
+  .nav-cta:active{transform:scale(0.97);}
+
+  .hero-bottom{
+    position:relative;z-index:20;
+    margin-top:28px;
+    display:flex;align-items:center;justify-content:center;
+    transition:opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+    transition-delay:.3s;
+  }
+  .hero-bottom.pre{opacity:0;transform:translateY(24px);}
+  .hero-side-text{
+    font-size:13px;font-weight:300;color:rgba(255,255,255,0.75);max-width:230px;line-height:1.55;
+  }
+  .hero-side-text.right{text-align:right;}
+  .hero-center-buttons{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
+    pointer-events:auto;
+  }
+  .btn-primary{
+    background:#fff;color:#000;font-size:14px;font-weight:500;
+    border-radius:9999px;padding:14px 26px;position:relative;overflow:hidden;
+    box-shadow:0 0 0 0 rgba(255,255,255,0);
+    transition:box-shadow .2s, transform .2s;
+  }
+  .btn-primary:hover{box-shadow:0 0 24px 4px rgba(255,255,255,0.25);transform:scale(1.03);}
+  .btn-primary:active{transform:scale(0.97);}
+  .btn-secondary{
+    color:#fff;font-size:14px;font-weight:500;border-radius:9999px;padding:14px 26px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-secondary:hover{transform:scale(1.03);box-shadow:inset 0 1px 1px rgba(255,255,255,0.2),0 0 20px 2px rgba(255,255,255,0.07);}
+  .btn-secondary:active{transform:scale(0.97);}
+  @media (max-width:860px){
+    .hero-bottom{padding:0 20px;}
+    .hero-side-text{max-width:100%;text-align:center;}
+  }
+
+  .scroll-cue{
+    position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:15;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);
+  }
+  @media (max-width:860px){.scroll-cue{display:none;}}
+  .scroll-cue svg{width:14px;height:14px;stroke:rgba(255,255,255,0.4);animation:bob 2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  /* ===================== SHARED SECTION STYLES ===================== */
+  section.page{padding:90px 24px;position:relative;}
+  .container{max-width:1180px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(255,255,255,0.5);font-weight:400;margin-bottom:20px;
+  }
+  .headline{
+    font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;
+    font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-0.01em;color:#fff;
+  }
+  .lede{font-size:16px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.6;margin-top:22px;max-width:560px;}
+  .section-header-center{text-align:center;max-width:720px;margin:0 auto;}
+  .section-header-center .eyebrow{justify-content:center;width:100%;}
+
+  /* pull-up word reveal */
+  .pull-word{display:inline-block;}
+  .pull-up.will-animate .pull-word{transform:translateY(22px);opacity:0;transition:transform .8s cubic-bezier(0.16,1,0.3,1), opacity .8s cubic-bezier(0.16,1,0.3,1);}
+  .pull-up.will-animate.in-view .pull-word{transform:translateY(0);opacity:1;}
+  .fade-up.will-animate{transform:translateY(22px);opacity:0;transition:transform .8s cubic-bezier(0.16,1,0.3,1), opacity .8s cubic-bezier(0.16,1,0.3,1);}
+  .fade-up.will-animate.in-view{transform:translateY(0);opacity:1;}
+
+  /* ===================== ABOUT ===================== */
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:start;}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px;}}
+  .about-lead-col{padding-top:34px;}
+  @media (max-width:900px){.about-lead-col{padding-top:0;}}
+  #aboutHeading{font-size:clamp(1.7rem, 3.2vw, 2.6rem);}
+  .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:40px;border-radius:20px;overflow:hidden;}
+  .stat-card{padding:26px 24px;}
+  .stat-num{font-family:'Instrument Serif',serif;font-style:italic;font-size:2.4rem;color:#fff;display:block;}
+  .stat-label{font-size:12px;font-weight:300;color:rgba(255,255,255,0.5);margin-top:6px;display:block;}
+
+  .edu-block{border-radius:20px;padding:34px;margin-top:24px;}
+  .edu-block:first-child{margin-top:0;}
+  .edu-block-label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:18px;}
+  .edu-item{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .edu-item:last-child{border-bottom:none;padding-bottom:0;}
+  .edu-item:first-child{padding-top:0;}
+  .edu-main{display:flex;flex-direction:column;gap:6px;}
+  .edu-tag{
+    font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.55);
+    border:1px solid rgba(255,255,255,0.18);border-radius:9999px;padding:3px 10px;width:fit-content;
+  }
+  .edu-text{font-size:15px;font-weight:300;color:rgba(255,255,255,0.85);}
+  .edu-year{font-size:12px;color:rgba(255,255,255,0.4);white-space:nowrap;}
+  .stack-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .stack-tags span{
+    font-size:12px;font-weight:300;color:rgba(255,255,255,0.7);
+    border:1px solid rgba(255,255,255,0.14);border-radius:9999px;padding:7px 14px;
+    transition:border-color .2s, transform .2s;
+  }
+  .stack-tags span:hover{border-color:rgba(255,255,255,0.4);transform:translateY(-2px);}
+
+  /* ===================== SERVICES ===================== */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:56px;border-radius:20px;overflow:hidden;}
+  @media (max-width:900px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{padding:32px 28px;display:flex;flex-direction:column;min-height:260px;}
+  .service-num{font-family:'Dirtyline','Instrument Serif',serif;font-size:18px;color:rgba(255,255,255,0.4);margin-bottom:22px;}
+  .service-card h3{font-size:18px;font-weight:500;color:#fff;line-height:1.35;margin-bottom:18px;}
+  .service-list{list-style:none;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .service-list li{display:flex;gap:10px;font-size:13px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.5;}
+  .service-list svg{width:14px;height:14px;stroke:rgba(255,255,255,0.7);flex-shrink:0;margin-top:3px;}
+
+  /* ===================== KEY RESULTS ===================== */
+  .result-hero{
+    border-radius:24px;padding:56px 40px;margin-top:56px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .result-hero-num{
+    font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;
+    font-size:clamp(3rem,9vw,5.5rem);line-height:1;color:#fff;
+    background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .result-hero-label{font-size:15px;font-weight:300;color:rgba(255,255,255,0.6);letter-spacing:.02em;}
+  .results-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+    margin-top:16px;border-radius:20px;overflow:hidden;
+  }
+  @media (max-width:700px){.results-grid{grid-template-columns:1fr;}}
+  .result-card{
+    padding:32px 28px;display:flex;flex-direction:column;gap:12px;
+    transition:background .3s;
+  }
+  .result-card:hover{background:rgba(255,255,255,0.02);}
+  .result-num{
+    font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;
+    font-size:2.4rem;line-height:1;color:#fff;
+  }
+  .result-label{font-size:13px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.55;}
+
+  /* ===================== PROJECTS ===================== */
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:56px;}
+  @media (max-width:860px){.projects-grid{grid-template-columns:1fr;}}
+
+  /* flip card */
+  .project-card-flip{
+    border-radius:20px;position:relative;perspective:1800px;
+    transition:transform .3s cubic-bezier(0.16,1,0.3,1);
+  }
+  .project-card-flip:hover{transform:translateY(-4px);}
+  .project-card-inner{
+    position:relative;width:100%;height:100%;
+    transition:transform .7s cubic-bezier(0.16,1,0.3,1);
+    transform-style:preserve-3d;
+  }
+  .project-card-flip.is-flipped .project-card-inner{transform:rotateY(180deg);}
+  .project-card-front, .project-card-back{
+    border-radius:20px;overflow:hidden;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  }
+  .project-card-front{position:relative;}
+  .project-card-back{
+    position:absolute;inset:0;transform:rotateY(180deg);
+    display:flex;flex-direction:column;padding:28px 24px;
+    background:#0c0c0c;
+  }
+  .project-img{aspect-ratio:16/10;background-size:cover;background-position:center top;position:relative;}
+  .project-open{
+    position:relative;top:0;right:0;width:38px;height:38px;border-radius:9999px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:transform .3s;cursor:pointer;background:none;
+  }
+  .project-card-front .project-open{position:absolute;top:14px;right:14px;}
+  .project-card-front:hover .project-open{transform:scale(1.08) rotate(45deg);}
+  .project-open svg{width:15px;height:15px;stroke:#fff;}
+  .project-info{padding:22px 24px;}
+  .project-info h3{font-size:16px;font-weight:500;color:#fff;margin-bottom:8px;line-height:1.3;}
+  .project-info p{font-size:13px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.55;margin-bottom:14px;}
+  .project-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .project-tags span{font-size:10px;color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.12);border-radius:9999px;padding:3px 9px;}
+
+  .project-card-back{gap:0;}
+  .project-card-back > .project-open{align-self:flex-end;margin-bottom:14px;}
+  .project-card-back h3{font-size:16px;font-weight:500;color:#fff;line-height:1.3;margin-bottom:20px;}
+  .project-back-label{
+    font-size:11px;text-transform:uppercase;letter-spacing:.12em;
+    color:rgba(255,255,255,0.4);margin-bottom:10px;
+  }
+  .project-back-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+  .project-back-list li{
+    font-size:13px;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.5;
+    display:flex;gap:8px;
+  }
+  .project-back-list li::before{content:'—';color:rgba(255,255,255,0.3);flex-shrink:0;}
+  .project-back-result{font-size:13px;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.5;}
+  .project-back-link{
+    margin-top:auto;padding-top:20px;
+    font-size:13px;color:#fff;display:inline-flex;align-items:center;gap:8px;width:fit-content;
+  }
+  .project-back-link svg{width:13px;height:13px;stroke:#fff;}
+
+  /* ===================== CONTACT ===================== */
+  .contact-card{border-radius:28px;padding:80px 40px;text-align:center;}
+  .contact-card .headline{max-width:640px;margin:0 auto;}
+  .contact-card .lede{margin:20px auto 40px;max-width:420px;}
+  .contact-buttons{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+
+  /* ===================== FOOTER ===================== */
+  footer{padding:40px 24px 32px;border-top:1px solid rgba(255,255,255,0.08);}
+  .footer-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:rgba(255,255,255,0.4);}
+  .footer-inner a{color:rgba(255,255,255,0.6);transition:color .2s;}
+  .footer-inner a:hover{color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero-section" id="top">
+  <div class="hero-vignette"></div>
+
+  <nav class="hero-nav">
+    <div class="hero-nav-inner liquid-glass">
+      <div class="nav-links">
+        <a href="#about">Обо мне</a>
+        <a href="#help">Чем помогу</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contact">Контакты</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-cta liquid-glass-strong" href="https://t.me/kudkudad" target="_blank" rel="noopener">Написать в TG</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-title-wrap pre" id="heroTitleWrap">
+    <h1 class="hero-title">Полина<br>Коногорова</h1>
+    <div class="hero-eyebrow">Web Project Manager / Product</div>
+    <p class="hero-lead">Веду digital-проекты от брифа до релиза — так, чтобы команда и заказчик говорили на одном языке.</p>
+    <div class="hero-head-wrap" id="heroHeadWrap">
+      <!-- Замените на images/portrait-2.png для цветного варианта -->
+      <img src="https://static.tildacdn.com/tild3466-6335-4665-b565-383635306635/portrait-1.png" alt="Полина Коногорова">
+    </div>
+
+    <div class="hero-bottom pre" id="heroBottom">
+      <div class="hero-center-buttons">
+        <a class="btn-primary" href="https://t.me/kudkudad" target="_blank" rel="noopener">
+          <span style="position:relative;z-index:1;">Написать в TG</span>
+        </a>
+        <a class="btn-secondary liquid-glass" href="#projects">Смотреть проекты</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Скролл</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="about">
+  <div class="container about-grid">
+    <div class="about-lead-col">
+      <h2 class="headline pull-up" id="aboutHeading">
+        <span class="pull-word" style="transition-delay:0s">Архитектор</span>
+        <span class="pull-word" style="transition-delay:.06s">продукта</span>
+        <span class="pull-word" style="transition-delay:.12s">и</span>
+        <span class="pull-word" style="transition-delay:.18s">аналитик</span>
+        <span class="pull-word" style="transition-delay:.24s">с</span>
+        <span class="pull-word" style="transition-delay:.3s">дизайнерским</span>
+        <span class="pull-word" style="transition-delay:.36s">мышлением.</span>
+      </h2>
+      <p class="lede">Делаю сложное простым и красивым; лидер, который слышит команду. За последние 4+ года провела 50+ digital-проектов: сайты, лендинги и продуктовые фичи для команд и заказчиков. Беру на себя планирование, коммуникацию и контроль качества — от первой встречи до релиза.</p>
+
+      <div class="stat-row liquid-glass">
+        <div class="stat-card">
+          <span class="stat-num">4+ года</span>
+          <span class="stat-label">опыта в управлении digital-проектами</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">50+</span>
+          <span class="stat-label">реализованных проектов</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="edu-block liquid-glass fade-up">
+        <div class="edu-block-label">Образование</div>
+        <div class="edu-item">
+          <div class="edu-main"><span class="edu-tag">Высшее</span><span class="edu-text">ГУУ, бренд-менеджер</span></div>
+          <span class="edu-year">2024</span>
+        </div>
+        <div class="edu-item">
+          <div class="edu-main"><span class="edu-tag">ДПО</span><span class="edu-text">Wordshop Academy, Арт-дирекшен 360</span></div>
+          <span class="edu-year">2025</span>
+        </div>
+        <div class="edu-item">
+          <div class="edu-main"><span class="edu-tag">Курсы</span><span class="edu-text">Школа менеджмента Яндекса</span></div>
+          <span class="edu-year">2026</span>
+        </div>
+      </div>
+
+      <div class="edu-block liquid-glass fade-up" style="transition-delay:.1s">
+        <div class="edu-block-label">Работаю с актуальным стеком</div>
+        <div class="stack-tags">
+          <span>Jira</span><span>CJM</span><span>Figma</span><span>Я.Метрика</span><span>Google Ads</span><span>Topvisor</span><span>AB Tasty</span><span>AmoCRM</span><span>Roistat</span><span>HTML</span><span>SQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES (Чем помогу) ============ -->
+<section class="page" id="help" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header-center">
+      <div class="eyebrow">Чем помогу</div>
+      <h2 class="headline pull-up" id="helpHeading">
+        <span class="pull-word" style="transition-delay:0s">От</span>
+        <span class="pull-word" style="transition-delay:.06s">идеи</span>
+        <span class="pull-word" style="transition-delay:.12s">до</span>
+        <span class="pull-word" style="transition-delay:.18s">релиза</span>
+      </h2>
+    </div>
+
+    <div class="services-grid liquid-glass">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Запускаю веб-продукты, которые приносят результат</h3>
+        <ul class="service-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Разрабатываю проект на всех этапах: от брифа и roadmap до оценки результатов после запуска.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Управляю жизненным циклом digital-продуктов в B2B и B2C.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Проектирую UX/UI: выстраиваю смысловую архитектуру и логику сценариев, чтобы продукт был понятен с первого клика.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Встраиваю AI-инструменты в процесс разработки, чтобы команда тратила меньше времени на SEO и контент.</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Помогаю продуктам расти</h3>
+        <ul class="service-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Работаю с воронками продаж: ищу точки кратного роста, провожу A/B-тесты, анализирую метрики DAU, WAU, MAU, CR и Bounce Rate.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Выигрываю время командам: настроила автоматический приём заявок в AmoCRM, это освободило менеджерам 1,5 часа в день.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Запускаю полезные фичи: работаю с QA, тестирую на проде и бете.</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Довожу проекты до результата без сорванных сроков</h3>
+        <ul class="service-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Веду спринты и бэклог как продакт-оунер, отвечаю за то, чтобы фича доходила до релиза в срок.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Держу команду и заказчика в одном темпе: контролирую сроки и качество на каждом этапе.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Довела до релиза доработки внутренней CRM силами команды разработки, не строя систему с нуля.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KEY RESULTS ============ -->
+<section class="page" id="results" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header-center">
+      <div class="eyebrow">Ключевые результаты</div>
+      <h2 class="headline pull-up" id="resultsHeading">
+        <span class="pull-word" style="transition-delay:0s">Цифры,</span>
+        <span class="pull-word" style="transition-delay:.06s">которые</span>
+        <span class="pull-word" style="transition-delay:.12s">говорят</span>
+        <span class="pull-word" style="transition-delay:.18s">сами</span>
+        <span class="pull-word" style="transition-delay:.24s">за</span>
+        <span class="pull-word" style="transition-delay:.3s">себя</span>
+      </h2>
+    </div>
+
+    <div class="result-hero liquid-glass-strong fade-up" style="transition-delay:.1s">
+      <span class="result-hero-num">$26M+</span>
+      <span class="result-hero-label">новых продаж в 2025 году</span>
+    </div>
+
+    <div class="results-grid liquid-glass">
+      <div class="result-card">
+        <span class="result-num">+20%</span>
+        <p class="result-label">рост конверсии и −10% отказов на международных сайтах по итогам анализа воронки</p>
+      </div>
+      <div class="result-card">
+        <span class="result-num">90%</span>
+        <p class="result-label">экономия времени на SEO и контент — благодаря внедрению AI-инструментов в маркетинг</p>
+      </div>
+      <div class="result-card">
+        <span class="result-num">+40%</span>
+        <p class="result-label">скорость обработки запросов кросс-функциональных команд — за счёт стандартизации бэклога и спринтов</p>
+      </div>
+      <div class="result-card">
+        <span class="result-num">MENA</span>
+        <p class="result-label">экспансия на новый рынок через цифровые продукты</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="page" id="projects" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header-center">
+      <div class="eyebrow">Работы</div>
+      <h2 class="headline">Проекты</h2>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card-flip liquid-glass fade-up">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3032-3238-4361-a532-346438323766/new-om.png')">
+              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+            </div>
+            <div class="project-info">
+              <h3>Запуск сайта компании на международном рынке</h3>
+              <p>Для Whitewill запустили сайт компании на новый рынок — Оман. Адаптировали и оптимизировали под культуру, наполнили контентом.</p>
+              <div class="project-tags"><span>Project Management</span><span>Web</span><span>whitewill.om</span></div>
+            </div>
+          </div>
+          <div class="project-card-back liquid-glass-strong">
+            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h3>Запуск сайта компании на международном рынке</h3>
+            <div class="project-back-label">Ключевые задачи</div>
+            <ul class="project-back-list">
+              <li>Разделить смешанный трафик: весь Оман и Абу-Даби шли на один дубайский сайт, лиды путались при передаче в отдел продаж</li>
+              <li>Адаптировать контент и визуальный ряд под культуру и специфику оманского рынка</li>
+              <li>Наполнить новый домен контентом и SEO-структурой с нуля, чтобы он начал набирать позиции в выдаче</li>
+            </ul>
+            <div class="project-back-label">Результат</div>
+            <p class="project-back-result">Отдельный сайт для Омана поднял количество сессий на 27% и вывел ключевые страницы в топ-10 по индексации.</p>
+            <a class="project-back-link" href="http://whitewill.om" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card-flip liquid-glass fade-up">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3631-6336-4363-a465-383838383339/new-abudhabi.png')">
+              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+            </div>
+            <div class="project-info">
+              <h3>Запуск сайта компании на рынке Абу-Даби</h3>
+              <p>Для Whitewill запустили сайт компании на новый рынок — Абу-Даби. Адаптировали и оптимизировали под культуру, наполнили контентом.</p>
+              <div class="project-tags"><span>Project Management</span><span>Web</span><span>abudhabi.whitewill.ae</span></div>
+            </div>
+          </div>
+          <div class="project-card-back liquid-glass-strong">
+            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h3>Запуск сайта компании на рынке Абу-Даби</h3>
+            <div class="project-back-label">Ключевые задачи</div>
+            <ul class="project-back-list">
+              <li>Выделить Абу-Даби в отдельный домен, чтобы трафик и заявки перестали смешиваться с оманским рынком</li>
+              <li>Адаптировать контент под местную аудиторию и культурные особенности Абу-Даби</li>
+              <li>Перенести SEO-структуру и аналитику так, чтобы при разделении доменов не потерять уже накопленный трафик</li>
+            </ul>
+            <div class="project-back-label">Результат</div>
+            <p class="project-back-result">Разделение трафика подняло глубину просмотра на 20% и снизило отказы на 10% — пользователи стали быстрее попадать на контент, релевантный именно их рынку.</p>
+            <a class="project-back-link" href="http://abudhabi.whitewill.ae" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card-flip liquid-glass fade-up">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild6163-3139-4336-a637-303033393230/new-penthouse.png')">
+              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+            </div>
+            <div class="project-info">
+              <h3>Запуск рекламного лендинга</h3>
+              <p>Лендинг для продажи пентхаусов в новых домах Москвы.</p>
+              <div class="project-tags"><span>Landing</span><span>Launch</span><span>penthouse-msk.ww.estate</span></div>
+            </div>
+          </div>
+          <div class="project-card-back liquid-glass-strong">
+            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h3>Запуск рекламного лендинга</h3>
+            <div class="project-back-label">Ключевые задачи</div>
+            <ul class="project-back-list">
+              <li>Сфокусировать лендинг на узкой аудитории — покупателях пентхаусов в новых домах Москвы, а не на массовом рынке</li>
+              <li>Выстроить оффер и визуал так, чтобы ценность объекта считывалась с одного экрана</li>
+            </ul>
+            <div class="project-back-label">Результат</div>
+            <p class="project-back-result">Конверсия в заявку — 4,08%, на сегменте, где решение о покупке почти никогда не принимается с первого касания.</p>
+            <a class="project-back-link" href="https://penthouse-msk.ww.estate/" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card-flip liquid-glass fade-up">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild6432-3764-4539-b131-376262306336/new-fruits.png')">
+              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+            </div>
+            <div class="project-info">
+              <h3>Мини-лендинг для контекстной рекламы</h3>
+              <p>Компактный лендинг под контекстную рекламу новостроек.</p>
+              <div class="project-tags"><span>Landing</span><span>PPC</span><span>fruits.whitewill.ru</span></div>
+            </div>
+          </div>
+          <div class="project-card-back liquid-glass-strong">
+            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h3>Мини-лендинг для контекстной рекламы</h3>
+            <div class="project-back-label">Ключевые задачи</div>
+            <ul class="project-back-list">
+              <li>Сделать страницу максимально лёгкой и быстрой, чтобы не терять оплаченный PPC-трафик на долгой загрузке</li>
+            </ul>
+            <div class="project-back-label">Результат</div>
+            <p class="project-back-result">Конверсия лендинга — 2%, что для формата компактного PPC-лендинга на новостройки — рабочий показатель.</p>
+            <a class="project-back-link" href="http://fruits.whitewill.ru/" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card-flip liquid-glass fade-up">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3431-3861-4363-a263-376332316266/new-moscowdreamcars.png')">
+              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+            </div>
+            <div class="project-info">
+              <h3>Страница команды сайта аренды премиальных автомобилей</h3>
+              <p>Разработка и запуск страницы команды для сайта аренды премиальных автомобилей.</p>
+              <div class="project-tags"><span>Web</span><span>Team page</span><span>moscowdreamcars.ru</span></div>
+            </div>
+          </div>
+          <div class="project-card-back liquid-glass-strong">
+            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h3>Страница команды сайта аренды премиальных автомобилей</h3>
+            <div class="project-back-label">Ключевые задачи</div>
+            <ul class="project-back-list">
+              <li>Сделать страницу о команде компании</li>
+              <li>Структурировать карточку менеджера (стаж, личный автомобиль, «авто мечты») так, чтобы страница работала на доверие, а не была формальным списком</li>
+            </ul>
+            <div class="project-back-label">Результат</div>
+            <p class="project-back-result">Страница сняла барьер «с кем я буду общаться» — обращения стали адресными, к конкретному менеджеру, а не в обезличенную поддержку.</p>
+            <a class="project-back-link" href="https://moscowdreamcars.ru/team" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card-flip liquid-glass fade-up">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3664-3536-4932-b436-653238643063/abudhabi-development.gif')">
+              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+            </div>
+            <div class="project-info">
+              <h3>UX-оптимизация поиска и фильтров каталога</h3>
+              <p>UX-оптимизация и улучшение блока с поиском и фильтром. Инициация, тестирование, запуск новой фичи для более удобного и эффективного поиска по типам недвижимости.</p>
+              <div class="project-tags"><span>UX</span><span>Product</span><span>abudhabi.whitewill.ae</span></div>
+            </div>
+          </div>
+          <div class="project-card-back liquid-glass-strong">
+            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h3>UX-оптимизация поиска и фильтров каталога</h3>
+            <div class="project-back-label">Ключевые задачи</div>
+            <ul class="project-back-list">
+              <li>Проанализировать CJM пользователя, чтобы найти шаг, на котором клиенты уходили: неудобные фильтры по типу недвижимости заставляли часть аудитории вообще не открывать каталог</li>
+              <li>Сформулировать и протестировать гипотезу новой логики фильтров до выкатки в прод</li>
+              <li>Выпустить фичу на реальном трафике сайта, не сломав уже работающие сценарии поиска</li>
+            </ul>
+            <div class="project-back-label">Результат</div>
+            <p class="project-back-result">Рост конверсии в целевое действие на 50% — пользователи, которые раньше уходили с каталога, стали доходить до просмотра карточек объектов.</p>
+            <a class="project-back-link" href="https://abudhabi.whitewill.ae/ru/developments" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card-flip liquid-glass fade-up">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3338-3439-4434-b530-313530323561/new-artery.png')">
+              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+            </div>
+            <div class="project-info">
+              <h3>Рекламный лендинг для премиального ЖК</h3>
+              <p>Разработка и запуск рекламного лендинга для премиального жилого комплекса.</p>
+              <div class="project-tags"><span>Landing</span><span>Real estate</span><span>the-artery.ae.house</span></div>
+            </div>
+          </div>
+          <div class="project-card-back liquid-glass-strong">
+            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h3>Рекламный лендинг для премиального ЖК</h3>
+            <div class="project-back-label">Ключевые задачи</div>
+            <ul class="project-back-list">
+              <li>Запустить лендинг под конкретный новый проект на Al Reem Island в сжатые сроки, синхронно с анонсом</li>
+              <li>Перестроить путь пользователя (CJM) от первого экрана с видом на набережную до заявки, убрав лишние шаги</li>
+              <li>Дать несколько сценариев получения брошюры — сайт, WhatsApp, Telegram, — чтобы не терять аудиторию, которая не хочет оставлять email</li>
+            </ul>
+            <div class="project-back-label">Результат</div>
+            <p class="project-back-result">Обновлённый CJM сделал путь пользователя понятнее и поднял конверсию в целевое действие на 30%.</p>
+            <a class="project-back-link" href="https://the-artery.ae.house/" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<div class="footer-pixel-zone">
+<section class="page" id="contact" style="padding-top:0;padding-bottom:60px;">
+  <div class="container">
+    <div class="contact-card liquid-glass">
+      <div class="eyebrow" style="justify-content:center;width:100%;">Контакты</div>
+      <h2 class="headline">Готовы обсудить проект?</h2>
+      <p class="lede">Открыта к новым проектам и предложениям. Напишите любым удобным способом</p>
+      <div class="contact-buttons">
+        <a class="btn-primary" href="https://t.me/kudkudad" target="_blank" rel="noopener">Написать в TG</a>
+        <a class="btn-secondary liquid-glass" href="mailto:pikonogorova@gmail.com">Написать на почту</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Полина Коногорова</span>
+    <span><a href="mailto:pikonogorova@gmail.com">pikonogorova@gmail.com</a> · <a href="https://t.me/kudkudad" target="_blank" rel="noopener">Telegram</a></span>
+  </div>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+  // GSAP parallax on the hero head image, following the cursor.
+  if(typeof gsap === 'undefined') return;
+  var head = document.getElementById('heroHeadWrap');
+  if(!head) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion) return;
+
+  var hero = document.getElementById('top');
+  var strength = 24;
+  var tiltStrength = 6;
+  var targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+  var targetRotY = 0, targetRotX = 0, currentRotY = 0, currentRotX = 0;
+  var inHero = true;
+
+  window.addEventListener('mousemove', function(e){
+    if(!inHero) return;
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    var nx = (e.clientX - cx) / cx, ny = (e.clientY - cy) / cy;
+    targetX = nx * strength;
+    targetY = ny * strength;
+    targetRotY = nx * tiltStrength;
+    targetRotX = -ny * tiltStrength;
+  });
+
+  (function tick(){
+    inHero = window.scrollY < hero.offsetHeight;
+    if(!inHero){
+      // Reset target so the head settles back to rest once you scroll away.
+      targetX = 0; targetY = 0; targetRotY = 0; targetRotX = 0;
+    }
+    currentX += (targetX - currentX) * 0.07;
+    currentY += (targetY - currentY) * 0.07;
+    currentRotY += (targetRotY - currentRotY) * 0.07;
+    currentRotX += (targetRotX - currentRotX) * 0.07;
+    gsap.set(head, { x: currentX, y: currentY, rotationY: currentRotY, rotationX: currentRotX, transformPerspective: 600 });
+    requestAnimationFrame(tick);
+  })();
+})();
+
+(function(){
+  // Mount fade-in for hero title / bottom row.
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      document.getElementById('heroTitleWrap').classList.remove('pre');
+      document.getElementById('heroBottom').classList.remove('pre');
+    }, 80);
+  });
+
+  // Scroll-in reveal for the rest of the page.
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.pull-up, .fade-up').forEach(function(el){
+    el.classList.add('will-animate');
+    io.observe(el);
+  });
+
+  var cardIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var idx = Array.prototype.indexOf.call(entry.target.parentNode.children, entry.target);
+        entry.target.style.transitionDelay = (idx*0.1)+'s';
+        entry.target.classList.add('in-view');
+        cardIo.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.1, rootMargin:'-80px'});
+  document.querySelectorAll('.project-card-flip').forEach(function(el){
+    el.classList.add('will-animate');
+    cardIo.observe(el);
+  });
+
+  // ---------- project card flip ----------
+  document.querySelectorAll('.flip-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var card = btn.closest('.project-card-flip');
+      if(card) card.classList.toggle('is-flipped');
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
