@@ -37,11 +37,8 @@
   .rounded{border-radius:9999px;}
 
   .footer-pixel-zone{position:relative;overflow:hidden;}
-  .footer-pixel-zone::before{
-    content:'';
-    position:absolute;inset:0;
-    background-image:url('https://static.tildacdn.com/tild6236-3330-4034-a565-396435623962/image_1422.png');
-    background-size:cover;background-position:center bottom;
+  .footer-pixel-zone > .footer-texture{
+    position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;
     opacity:0.14;
     mix-blend-mode:screen;
     pointer-events:none;
@@ -134,7 +131,7 @@
     pointer-events:none;
   }
   .hero-head-wrap img{
-    width:100%;display:block;border-radius:28px;
+    width:100%;height:auto;display:block;border-radius:28px;
     filter:drop-shadow(0 30px 70px rgba(0,0,0,0.65));
   }
   @media (max-width:640px){.hero-head-wrap{width:min(62vw, 38vh, 280px);margin-top:26px;}}
@@ -314,27 +311,37 @@
 
   /* flip card */
   .project-card-flip{
-    border-radius:20px;position:relative;perspective:1800px;
+    display:grid;min-width:0;border-radius:20px;position:relative;perspective:1800px;
     transition:transform .3s cubic-bezier(0.16,1,0.3,1);
   }
   .project-card-flip:hover{transform:translateY(-4px);}
   .project-card-inner{
-    position:relative;width:100%;height:100%;
+    display:grid;position:relative;min-width:0;overflow-wrap:anywhere;
     transition:transform .7s cubic-bezier(0.16,1,0.3,1);
     transform-style:preserve-3d;
   }
   .project-card-flip.is-flipped .project-card-inner{transform:rotateY(180deg);}
   .project-card-front, .project-card-back{
-    border-radius:20px;overflow:hidden;
+    grid-area:1 / 1;min-width:0;border-radius:20px;overflow:hidden;
     -webkit-backface-visibility:hidden;backface-visibility:hidden;
   }
   .project-card-front{position:relative;}
   .project-card-back{
-    position:absolute;inset:0;transform:rotateY(180deg);
+    position:absolute;top:0;left:0;right:0;bottom:0;transform:rotateY(180deg);
     display:flex;flex-direction:column;padding:28px 24px;
     background:#0c0c0c;
   }
-  .project-img{aspect-ratio:16/10;background-size:cover;background-position:center top;position:relative;}
+  /* Let the open face expand the row when its content needs more room. */
+  .is-flipped .project-card-back{position:relative;top:auto;left:auto;right:auto;bottom:auto;}
+  .project-back-result + .project-back-label{margin-top:20px;}
+  .project-img{position:relative;background:#100f10;}
+  .project-img::before{content:"";display:block;padding-top:62.5%;}
+  .project-img img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center top;}
+  .project-img img.contain{object-fit:contain;object-position:center;}
+  @media (max-width:480px){
+    .project-card-front .project-info,.project-card-back{padding:18px;}
+    .project-card-flip .project-open{width:44px;height:44px;}
+  }
   .project-open{
     position:relative;top:0;right:0;width:38px;height:38px;border-radius:9999px;
     display:flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -407,8 +414,7 @@
     <div class="hero-eyebrow">Web Project Manager / Product</div>
     <p class="hero-lead">Веду digital-проекты от брифа до релиза — так, чтобы команда и заказчик говорили на одном языке.</p>
     <div class="hero-head-wrap" id="heroHeadWrap">
-      <!-- Замените на images/portrait-2.png для цветного варианта -->
-      <img src="https://static.tildacdn.com/tild3466-6335-4665-b565-383635306635/portrait-1.png" alt="Полина Коногорова">
+      <img src="portrait-1.png" width="640" height="640" fetchpriority="high" alt="Полина Коногорова">
     </div>
 
     <div class="hero-bottom pre" id="heroBottom">
@@ -580,7 +586,8 @@
       <div class="project-card-flip liquid-glass fade-up">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <div class="project-img" style="background: url('assets/rubytech-corporate.webp?v=blur1') center / contain no-repeat #100f10">
+            <div class="project-img">
+              <img class="contain" loading="lazy" decoding="async" alt="" src="assets/rubytech-corporate.webp?v=blur1">
               <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
             </div>
             <div class="project-info">
@@ -589,7 +596,7 @@
               <div class="project-tags"><span>Project Management</span><span>Web</span><span lang="en">In progress</span></div>
             </div>
           </div>
-          <div class="project-card-back liquid-glass-strong">
+          <div class="project-card-back liquid-glass-strong" inert>
             <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
             <h3>Сайт группы компаний «Рубитех»</h3>
             <div class="project-back-label">Моя роль</div>
@@ -603,7 +610,8 @@
       <div class="project-card-flip liquid-glass fade-up">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <div class="project-img" style="background-image:url('assets/rubytech-newyear-2027.webp?v=blur1');background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#100f10">
+            <div class="project-img">
+              <img class="contain" loading="lazy" decoding="async" alt="" src="assets/rubytech-newyear-2027.webp?v=blur1">
               <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
             </div>
             <div class="project-info">
@@ -612,7 +620,7 @@
               <div class="project-tags"><span>Project Management</span><span>Mobile Web</span><span>Спецпроект</span></div>
             </div>
           </div>
-          <div class="project-card-back liquid-glass-strong">
+          <div class="project-card-back liquid-glass-strong" inert>
             <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
             <h3>Новогодний спецпроект Рубитеха</h3>
             <div class="project-back-label">Моя роль</div>
@@ -621,11 +629,11 @@
           </div>
         </div>
       </div>
-
       <div class="project-card-flip liquid-glass fade-up">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3032-3238-4361-a532-346438323766/new-om.png')">
+            <div class="project-img">
+              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild3032-3238-4361-a532-346438323766/new-om.png">
               <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
             </div>
             <div class="project-info">
@@ -634,7 +642,7 @@
               <div class="project-tags"><span>Project Management</span><span>Web</span><span>whitewill.om</span></div>
             </div>
           </div>
-          <div class="project-card-back liquid-glass-strong">
+          <div class="project-card-back liquid-glass-strong" inert>
             <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
             <h3>Запуск сайта компании на международном рынке</h3>
             <div class="project-back-label">Ключевые задачи</div>
@@ -653,7 +661,8 @@
       <div class="project-card-flip liquid-glass fade-up">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3631-6336-4363-a465-383838383339/new-abudhabi.png')">
+            <div class="project-img">
+              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild3631-6336-4363-a465-383838383339/new-abudhabi.png">
               <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
             </div>
             <div class="project-info">
@@ -662,7 +671,7 @@
               <div class="project-tags"><span>Project Management</span><span>Web</span><span>abudhabi.whitewill.ae</span></div>
             </div>
           </div>
-          <div class="project-card-back liquid-glass-strong">
+          <div class="project-card-back liquid-glass-strong" inert>
             <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
             <h3>Запуск сайта компании на рынке Абу-Даби</h3>
             <div class="project-back-label">Ключевые задачи</div>
@@ -681,7 +690,8 @@
       <div class="project-card-flip liquid-glass fade-up">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild6163-3139-4336-a637-303033393230/new-penthouse.png')">
+            <div class="project-img">
+              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild6163-3139-4336-a637-303033393230/new-penthouse.png">
               <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
             </div>
             <div class="project-info">
@@ -690,7 +700,7 @@
               <div class="project-tags"><span>Landing</span><span>Launch</span><span>penthouse-msk.ww.estate</span></div>
             </div>
           </div>
-          <div class="project-card-back liquid-glass-strong">
+          <div class="project-card-back liquid-glass-strong" inert>
             <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
             <h3>Запуск рекламного лендинга</h3>
             <div class="project-back-label">Ключевые задачи</div>
@@ -708,7 +718,8 @@
       <div class="project-card-flip liquid-glass fade-up">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild6432-3764-4539-b131-376262306336/new-fruits.png')">
+            <div class="project-img">
+              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild6432-3764-4539-b131-376262306336/new-fruits.png">
               <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
             </div>
             <div class="project-info">
@@ -717,7 +728,7 @@
               <div class="project-tags"><span>Landing</span><span>PPC</span><span>fruits.whitewill.ru</span></div>
             </div>
           </div>
-          <div class="project-card-back liquid-glass-strong">
+          <div class="project-card-back liquid-glass-strong" inert>
             <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
             <h3>Мини-лендинг для контекстной рекламы</h3>
             <div class="project-back-label">Ключевые задачи</div>
@@ -734,7 +745,8 @@
       <div class="project-card-flip liquid-glass fade-up">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3431-3861-4363-a263-376332316266/new-moscowdreamcars.png')">
+            <div class="project-img">
+              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild3431-3861-4363-a263-376332316266/new-moscowdreamcars.png">
               <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
             </div>
             <div class="project-info">
@@ -743,7 +755,7 @@
               <div class="project-tags"><span>Web</span><span>Team page</span><span>moscowdreamcars.ru</span></div>
             </div>
           </div>
-          <div class="project-card-back liquid-glass-strong">
+          <div class="project-card-back liquid-glass-strong" inert>
             <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
             <h3>Страница команды сайта аренды премиальных автомобилей</h3>
             <div class="project-back-label">Ключевые задачи</div>
@@ -761,7 +773,8 @@
       <div class="project-card-flip liquid-glass fade-up">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3664-3536-4932-b436-653238643063/abudhabi-development.gif')">
+            <div class="project-img">
+              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild3664-3536-4932-b436-653238643063/abudhabi-development.gif">
               <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
             </div>
             <div class="project-info">
@@ -770,7 +783,7 @@
               <div class="project-tags"><span>UX</span><span>Product</span><span>abudhabi.whitewill.ae</span></div>
             </div>
           </div>
-          <div class="project-card-back liquid-glass-strong">
+          <div class="project-card-back liquid-glass-strong" inert>
             <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
             <h3>UX-оптимизация поиска и фильтров каталога</h3>
             <div class="project-back-label">Ключевые задачи</div>
@@ -789,7 +802,8 @@
       <div class="project-card-flip liquid-glass fade-up">
         <div class="project-card-inner">
           <div class="project-card-front">
-            <div class="project-img" style="background-image:url('https://static.tildacdn.com/tild3338-3439-4434-b530-313530323561/new-artery.png')">
+            <div class="project-img">
+              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild3338-3439-4434-b530-313530323561/new-artery.png">
               <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
             </div>
             <div class="project-info">
@@ -798,7 +812,7 @@
               <div class="project-tags"><span>Landing</span><span>Real estate</span><span>the-artery.ae.house</span></div>
             </div>
           </div>
-          <div class="project-card-back liquid-glass-strong">
+          <div class="project-card-back liquid-glass-strong" inert>
             <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
             <h3>Рекламный лендинг для премиального ЖК</h3>
             <div class="project-back-label">Ключевые задачи</div>
@@ -819,6 +833,7 @@
 
 <!-- ============ CONTACT ============ -->
 <div class="footer-pixel-zone">
+  <img class="footer-texture" loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild6236-3330-4034-a565-396435623962/image_1422.png">
 <section class="page" id="contact" style="padding-top:0;padding-bottom:60px;">
   <div class="container">
     <div class="contact-card liquid-glass">
@@ -907,27 +922,17 @@
     io.observe(el);
   });
 
-  var cardIo = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){
-        var idx = Array.prototype.indexOf.call(entry.target.parentNode.children, entry.target);
-        entry.target.style.transitionDelay = (idx*0.1)+'s';
-        entry.target.classList.add('in-view');
-        cardIo.unobserve(entry.target);
-      }
-    });
-  }, {threshold:0.1, rootMargin:'-80px'});
-  document.querySelectorAll('.project-card-flip').forEach(function(el){
-    el.classList.add('will-animate');
-    cardIo.observe(el);
-  });
-
   // ---------- project card flip ----------
   document.querySelectorAll('.flip-toggle').forEach(function(btn){
     btn.addEventListener('click', function(e){
       e.preventDefault();
       var card = btn.closest('.project-card-flip');
-      if(card) card.classList.toggle('is-flipped');
+      var flipped = card.classList.toggle('is-flipped');
+      var front = card.querySelector('.project-card-front');
+      var back = card.querySelector('.project-card-back');
+      front.inert = flipped;
+      back.inert = !flipped;
+      (flipped ? back : front).querySelector('.flip-toggle').focus({preventScroll:true});
     });
   });
 
