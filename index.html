@@ -331,15 +331,14 @@
     display:flex;flex-direction:column;padding:28px 24px;
     background:#0c0c0c;
   }
-  /* Let the open face expand the row when its content needs more room. */
-  .is-flipped .project-card-back{position:relative;top:auto;left:auto;right:auto;bottom:auto;}
+
   .project-back-result + .project-back-label{margin-top:20px;}
   .project-img{position:relative;background:#100f10;}
   .project-img::before{content:"";display:block;padding-top:62.5%;}
   .project-img img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center top;}
   .project-img img.contain{object-fit:contain;object-position:center;}
   @media (max-width:480px){
-    .project-card-front .project-info,.project-card-back{padding:18px;}
+    .project-card-front .project-info{padding:18px;}
     .project-card-flip .project-open{width:44px;height:44px;}
   }
   .project-open{
@@ -356,7 +355,16 @@
   .project-tags{display:flex;flex-wrap:wrap;gap:6px;}
   .project-tags span{font-size:10px;color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.12);border-radius:9999px;padding:3px 9px;}
 
-  .project-card-back{gap:0;}
+  /* The open face sets its own height. Keep a safe margin after the last line or link. */
+  .is-flipped .project-card-back{
+    position:relative;top:auto;left:auto;right:auto;bottom:auto;
+    min-height:540px;height:auto;overflow:visible;
+    padding-bottom:40px;
+  }
+  .project-card-back > *{flex-shrink:0;}
+  @media (max-width:480px){
+    .is-flipped .project-card-back{min-height:580px;padding:22px 20px 40px;}
+  }
   .project-card-back > .project-open{align-self:flex-end;margin-bottom:14px;}
   .project-card-back h3{font-size:16px;font-weight:500;color:#fff;line-height:1.3;margin-bottom:20px;}
   .project-back-label{
