@@ -229,8 +229,12 @@
   /* ===================== ABOUT ===================== */
   .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:start;}
   @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px;}}
-  .about-lead-col{padding-top:34px;}
-  @media (max-width:900px){.about-lead-col{padding-top:0;}}
+  @media (min-width:901px){
+    .about-grid{align-items:stretch;}
+    .about-grid > div{display:flex;flex-direction:column;min-width:0;}
+    .about-lead-col > .lede:last-of-type{margin-bottom:auto;}
+    .about-grid .edu-block{flex:1 0 auto;}
+  }
   #aboutHeading{font-size:clamp(1.7rem, 3.2vw, 2.6rem);}
   .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:40px;border-radius:20px;overflow:hidden;}
   .stat-card{padding:26px 24px;}
