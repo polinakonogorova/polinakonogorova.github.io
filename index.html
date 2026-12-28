@@ -13,12 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 <script>
   // Загрузка с маскотом: только при первом визите, без якоря в адресе и если анимация не отключена
   try {
-    if (!localStorage.getItem('visited') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-loading');
-    localStorage.setItem('visited', '1');
+    if ((!localStorage.getItem('intro') || /[?&]intro/.test(location.search)) && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-loading');
+    localStorage.setItem('intro', '1');
   } catch (e) {}
 </script>
 </head>
@@ -214,6 +214,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=6"></script>
+<script src="js/site.js?v=7"></script>
 </body>
 </html>

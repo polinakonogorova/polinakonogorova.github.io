@@ -281,7 +281,7 @@
   // Маскот: стеклянная капля, тянется за курсором. Глазки и улыбка появляются при наведении на любую кнопку.
   var DROP = [
     'precision highp float;',
-    'uniform float size,t,joy,open,grow;uniform vec2 m;uniform vec3 A,B,C,K;',
+    'uniform float size,t,joy,open,grow,nap,smile;uniform vec2 m;uniform vec3 A,B,C,K;',
     // «Галька» из двух кругов, а её контур медленно и неровно вздувается волнами, поэтому форма кривая и живая
     'float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*h*k/6.;}',
     'float ci(vec2 p,float x,float y,float r){vec2 q=p-vec2(x,y);float k=r*r*.5;return sqrt(dot(q,q)+k)-sqrt(r*r+k);}',
@@ -298,20 +298,22 @@
     '  col=vec3(ramp(v+w).r,ramp(v).g,ramp(v-w).b);col=mix(col,C*.85,.55*smoothstep(-.12,0.,d));col=mix(col,vec3(1.),.75*smoothstep(-.05,-.028,d)*smoothstep(-.004,-.022,d)*smoothstep(-.3,.8,dot(n,vec2(-.5,.85))));}',
     // Лицо сдвигается за взглядом сильнее тела, край слегка пылит
     ' if(joy>.01){vec2 f=p/grow-m*.17-vec2(.03,.10);float w=min(1.,joy*1.6);',
-    '  vec2 e=vec2(abs(f.x)-.22,f.y+.07)-m*vec2(.012,.012);e.y/=max(.12,open*w);',
+    '  vec2 e=vec2(abs(f.x)-.22,f.y+.07)-m*vec2(.012,.012);',
+    // Во сне глаза это тонкие дуги веками вниз, они раскрываются в обычные глаза без скачка
+    '  e.y+=nap*(.035-9.*e.x*e.x);e.x/=1.+.4*nap;e.y/=max(.12,open*w);',
     '  float eye=(length(e/vec2(.062,.092))-1.)*.062+(1.-smoothstep(0.,.25,joy))*.1;',
-    '  vec2 g=vec2(abs(f.x),-(f.y+.20));float an=1.12*w;vec2 sc=vec2(sin(an),cos(an));',
+    '  vec2 g=vec2(abs(f.x),-(f.y+.20));float an=1.12*w*smile;vec2 sc=vec2(sin(an),cos(an));',
     '  float mouth=(sc.y*g.x>sc.x*g.y?length(g-sc*.17):abs(length(g)-.17))-.026*w;',
     '  col=mix(col,K,smoothstep(px,-px,min(eye,mouth)));',
-    '  col=mix(col,vec3(1.),smoothstep(px,-px,length(vec2(abs(f.x+.02)-.22,f.y+.035))-.02)*step(.7,open*w));}',
+    '  col=mix(col,vec3(1.),smoothstep(px,-px,length(vec2(abs(f.x+.02)-.22,f.y+.035))-.02)*step(.7,open*w)*step(nap,.2));}',
     ' gl_FragColor=vec4(col*a,a);}'].join('\n');
   var BUTTONS = '.btn, .skip, .menu a', touch = window.matchMedia('(hover: none)');
 
   function mascot(el) {
-    var g = shader(el, DROP, ['size', 't', 'joy', 'open', 'grow', 'm', 'A', 'B', 'C', 'K'], { preserveDrawingBuffer: true });
+    var g = shader(el, DROP, ['size', 't', 'joy', 'open', 'grow', 'nap', 'smile', 'm', 'A', 'B', 'C', 'K'], { preserveDrawingBuffer: true });
     if (!g) return null;
     // На телефоне наведения нет, поэтому там капля улыбается всегда
-    var gl = g.gl, u = g.u, css = getComputedStyle(el), s = { x: 0.3, y: -0.25, joy: +touch.matches, want: +touch.matches, grow: 1, t: 4 }, mouse = null, on = false, last = 0;
+    var gl = g.gl, u = g.u, css = getComputedStyle(el), s = { x: 0.3, y: -0.25, joy: +touch.matches, want: +touch.matches, t: 4 }, scene = null, mouse = null, on = false, last = 0;
     ['A', 'B', 'C', 'K'].forEach(function (k, i) {
       var h = css.getPropertyValue(['--dust-light', '--dust-base', '--dust-deep', '--on-light'][i]).trim();
       gl.uniform3f(u[k], parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
@@ -322,8 +324,9 @@
       if (el.width !== w || el.height !== w) el.width = el.height = w;
       gl.viewport(0, 0, w, w); gl.clear(gl.COLOR_BUFFER_BIT);
       var blink = calm.matches ? 1 : Math.min(1, Math.abs((s.t % 3.7) - 3.5) / 0.09); // моргает раз в 3,7 секунды
-      gl.uniform1f(u.size, w); gl.uniform1f(u.open, blink);
-      gl.uniform1f(u.t, s.t); gl.uniform1f(u.joy, s.joy); gl.uniform1f(u.grow, s.grow); gl.uniform2f(u.m, s.x, -s.y);
+      var now = scene || { x: s.x, y: s.y, joy: s.joy, open: blink, grow: 1, nap: 0, smile: 1 };
+      gl.uniform1f(u.size, w); gl.uniform1f(u.open, now.open); gl.uniform1f(u.nap, now.nap); gl.uniform1f(u.smile, now.smile);
+      gl.uniform1f(u.t, s.t); gl.uniform1f(u.joy, now.joy); gl.uniform1f(u.grow, now.grow); gl.uniform2f(u.m, now.x, -now.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     function frame(now) {
@@ -351,12 +354,28 @@
     document.addEventListener('pointerover', function (e) { joy(!!e.target.closest(BUTTONS)); });
     document.addEventListener('focusin', function (e) { joy(e.target.matches(':focus-visible') && !!e.target.closest(BUTTONS)); });
     document.addEventListener('focusout', function () { joy(false); });
-    return { joy: joy, grow: function (v) { s.grow = v; draw(); } };
+    return { joy: joy, play: function (v) { scene = v; } }; // play: сценка, где лицом и размером управляют снаружи
   }
 
-  // Загрузка: капля растёт вместе с полосой. Показывается один раз, класс is-loading ставит скрипт в <head>.
+  // Загрузка: капля растёт во сне, приоткрывает глаза, просыпается, осматривается и улыбается.
+  // Показывается один раз, класс is-loading ставит скрипт в <head>. Время в секундах.
+  var GROWN = 1.9, AWAKE = 2.6, END = 3.9;
+  function ease(from, to, t) { var k = Math.max(0, Math.min(1, (t - from) / (to - from))); return k * k * (3 - 2 * k); }
+  function bump(from, to, t) { var mid = (from + to) / 2; return ease(from, mid, t) - ease(mid, to, t); }
+  function waking(t) {
+    var peek = bump(2.05, 2.5, t), wake = ease(AWAKE, AWAKE + 0.16, t), since = Math.max(0, t - AWAKE);
+    return {
+      grow: 0.14 + 0.86 * ease(0, GROWN, t), joy: 1,
+      nap: 1 - Math.max(0.9 * peek, wake),
+      open: Math.max(0.18 + 0.2 * peek, wake * (1 + 0.3 * Math.exp(-4 * since))) * (1 - 0.9 * bump(3.3, 3.5, t)),
+      smile: 0.2 + 0.8 * ease(AWAKE + 0.15, AWAKE + 0.5, t),
+      x: 0.8 * (bump(2.95, 3.75, t) - bump(2.65, 3.15, t)), y: 0.55 - 0.65 * wake,
+      // дышит во сне, приседает перед пробуждением и пружинит после
+      stretch: 0.03 * Math.sin(t * 4.2) * (1 - wake) - 0.07 * bump(2.4, 2.75, t) + 0.12 * Math.exp(-5 * since) * Math.sin(13 * since)
+    };
+  }
   function loader(el, m) {
-    var page = document.querySelectorAll('body > :not(.loader):not(script)'), t0 = 0, done = false;
+    var page = document.querySelectorAll('body > :not(.loader):not(script)'), drop = el.querySelector('.mascot'), t0 = 0, done = false;
     function finish() {
       if (done) return;
       done = true;
@@ -367,12 +386,15 @@
     page.forEach(function (n) { n.inert = true; });
     el.querySelector('.skip').addEventListener('click', finish);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') finish(); });
-    setTimeout(finish, 2200); // запас на случай, если вкладка в фоне и кадры не идут
+    setTimeout(finish, END * 1000 + 600); // запас на случай, если вкладка в фоне и кадры не идут
+    if (!m) { setTimeout(finish, GROWN * 1000); return; } // без WebGL показать нечего, остаётся полоса
+    m.play(waking(0));
     requestAnimationFrame(function step(now) {
       t0 = t0 || now;
-      var k = Math.min(1, (now - t0) / 1800);
-      if (m) m.grow(0.14 + 0.86 * k * k * (3 - 2 * k));
-      if (k < 1 && !done) requestAnimationFrame(step); else finish();
+      var t = (now - t0) / 1000, pose = waking(t);
+      m.play(pose);
+      drop.style.transform = 'scale(' + (1 - pose.stretch * 0.7).toFixed(4) + ',' + (1 + pose.stretch).toFixed(4) + ')';
+      if (t < END && !done) requestAnimationFrame(step); else finish();
     });
   }
 
