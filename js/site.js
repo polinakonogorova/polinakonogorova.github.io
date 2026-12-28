@@ -13,7 +13,7 @@
     if (!soundOn) return;
     if (!audio) {
       audio = new (window.AudioContext || window.webkitAudioContext)();
-      fetch(new URL('../sounds/swipe.wav', base)).then(function (r) { return r.arrayBuffer(); })
+      fetch(new URL('../sounds/flip.wav', base)).then(function (r) { return r.arrayBuffer(); })
         .then(function (b) { audio.decodeAudioData(b, function (d) { swish = d; }); }).catch(function () {});
     }
     if (audio.state !== 'running') audio.resume().catch(function () {});
