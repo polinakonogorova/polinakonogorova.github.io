@@ -1,36 +1,44 @@
 /* Поведение сайта: звук, меню, бегущая строка, карусель, маскот, загрузка. Без библиотек. */
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var audio = null, soundOn = false;
-  var click = new Audio(new URL('../sounds/switch.wav', document.currentScript.src)); // звук самой кнопки «Звук»
+  var soundOn = false, muted = false; // muted: посетитель сам выключил звук
+  var base = document.currentScript.src;
+  var click = new Audio(new URL('../sounds/switch.wav', base)); // кнопка «Звук» и пробуждение маскота на загрузке
   click.preload = 'auto';
+  function playClick() { click.currentTime = 0; return click.play(); }
 
-  // Короткий щелчок. Звучит только после того, как посетитель сам включил звук.
-  function tick(freq) {
+  // Шорох при перелистывании кейсов. Звучит только при включённом звуке; новый обрывает прежний.
+  var audio = null, swish = null, playing = null;
+  function wake() { // контекст можно включить только во время действия посетителя
     if (!soundOn) return;
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === 'suspended') audio.resume();
-    var t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
-    o.type = 'triangle';
-    o.frequency.setValueAtTime(freq || 520, t);
-    o.frequency.exponentialRampToValueAtTime((freq || 520) / 2, t + 0.07);
-    g.gain.setValueAtTime(0.12, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-    o.connect(g); g.connect(audio.destination);
-    o.start(t); o.stop(t + 0.1);
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      fetch(new URL('../sounds/swipe.wav', base)).then(function (r) { return r.arrayBuffer(); })
+        .then(function (b) { audio.decodeAudioData(b, function (d) { swish = d; }); }).catch(function () {});
+    }
+    if (audio.state !== 'running') audio.resume().catch(function () {});
+  }
+  ['pointerdown', 'click', 'keydown'].forEach(function (e) { document.addEventListener(e, wake); });
+  function swipe() {
+    if (!soundOn || !swish || audio.state !== 'running') return;
+    var t = audio.currentTime;
+    if (playing) { playing.gain.gain.setTargetAtTime(0, t, 0.008); playing.source.stop(t + 0.05); }
+    playing = { source: audio.createBufferSource(), gain: audio.createGain() };
+    playing.source.buffer = swish;
+    playing.source.connect(playing.gain); playing.gain.connect(audio.destination);
+    playing.source.start(t);
   }
 
   // Выбор хранится до закрытия вкладки, чтобы звук не пропадал при переходе в кейс.
   function setSound(on) {
-    soundOn = on;
+    soundOn = on; muted = !on;
     try { sessionStorage.setItem('sound', on ? 'on' : 'off'); } catch (e) {}
     document.querySelectorAll('[data-sound]').forEach(function (b) { b.setAttribute('aria-pressed', on); });
   }
   function sound(el) {
     el.addEventListener('click', function () {
       setSound(!soundOn);
-      click.currentTime = 0;
-      click.play().catch(function () {}); // звучит и при включении, и при выключении
+      playClick().catch(function () {}); // звучит и при включении, и при выключении
     });
   }
 
@@ -196,7 +204,7 @@
         el.style.transform = 'translateX(calc(-50% + ' + (d * (size.edge + size.w * size.small / 2)).toFixed(1) + 'px))';
       });
       var now = Math.round(pos);
-      if (now !== last) { last = now; tick(); }
+      if (now !== last) { last = now; swipe(); }
       var card = links[mod(now)], soon = !card.hasAttribute('href'), title = card.querySelector('h3').textContent.replace(/\s+/g, ' ');
       var note = mod(now) + 1 + ' из ' + n + (soon ? ', страница кейса готовится' : '');
       if (out.textContent !== note) out.textContent = note;
@@ -375,7 +383,7 @@
     };
   }
   function loader(el, m) {
-    var page = document.querySelectorAll('body > :not(.loader):not(script)'), drop = el.querySelector('.mascot'), t0 = 0, done = false;
+    var page = document.querySelectorAll('body > :not(.loader):not(script)'), drop = el.querySelector('.mascot'), t0 = 0, done = false, called = false;
     function finish() {
       if (done) return;
       done = true;
@@ -384,6 +392,14 @@
       setTimeout(function () { document.documentElement.classList.remove('is-loading'); el.remove(); }, 300);
     }
     page.forEach(function (n) { n.inert = true; });
+    // Звук один раз: когда маскот просыпается. Если браузер не даёт звучать без действия, то при первом касании или клавише.
+    var rang = false;
+    function ring() {
+      if (rang || muted) return;
+      rang = true;
+      playClick().catch(function () { rang = false; });
+    }
+    ['pointerdown', 'click', 'keydown'].forEach(function (e) { document.addEventListener(e, function touch() { if (el.isConnected) ring(); else document.removeEventListener(e, touch); }); });
     el.querySelector('.skip').addEventListener('click', finish);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') finish(); });
     setTimeout(finish, END * 1000 + 600); // запас на случай, если вкладка в фоне и кадры не идут
@@ -393,12 +409,13 @@
       t0 = t0 || now;
       var t = (now - t0) / 1000, pose = waking(t);
       m.play(pose);
+      if (t >= AWAKE && !called) { called = true; ring(); }
       drop.style.transform = 'scale(' + (1 - pose.stretch * 0.7).toFixed(4) + ',' + (1 + pose.stretch).toFixed(4) + ')';
       if (t < END && !done) requestAnimationFrame(step); else finish();
     });
   }
 
-  try { if (sessionStorage.getItem('sound') === 'on') setSound(true); } catch (e) {}
+  try { var saved = sessionStorage.getItem('sound'); if (saved) setSound(saved === 'on'); } catch (e) {}
   document.querySelectorAll('[data-sound]').forEach(sound);
   document.querySelectorAll('[data-menu]').forEach(menu);
   document.querySelectorAll('.marquee').forEach(marquee);
