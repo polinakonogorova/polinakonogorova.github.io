@@ -106,7 +106,7 @@
     var x = c.getContext('2d'), img = a.querySelector('img'), b = img.getBoundingClientRect();
     x.scale(scale, scale); x.fillStyle = css.backgroundColor; x.fillRect(0, 0, box.width, box.height);
     var k = Math[getComputedStyle(img).objectFit === 'cover' ? 'max' : 'min'](b.width / img.naturalWidth, b.height / img.naturalHeight), iw = img.naturalWidth * k, ih = img.naturalHeight * k;
-    x.drawImage(img, b.left - box.left + (b.width - iw) / 2, b.top - box.top + (b.height - ih) / 2, iw, ih);
+    x.drawImage(img, b.left - box.left + (b.width - iw) / 2, b.top - box.top, iw, ih);
     var walk = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), node, range = document.createRange();
     x.textBaseline = 'alphabetic';
     while ((node = walk.nextNode())) {
@@ -146,7 +146,7 @@
 
     function build() {
       var css = getComputedStyle(root), w = parseFloat(css.getPropertyValue('--card-w')), h = parseFloat(css.getPropertyValue('--card-h'));
-      var W = root.clientWidth, bleed = W < 700 ? 40 : 110, H = h * 1.2 + bleed * 2, dpr = Math.min(2, window.devicePixelRatio || 1);
+      var W = root.clientWidth, bleed = W < 700 ? 64 : 140, H = h * 1.08 + bleed * 2, dpr = Math.min(2, window.devicePixelRatio || 1);
       if (!W) return;
       size = { w: w, h: h, W: W, H: H, dpr: dpr, edge: w / 2 + Math.max(16, Math.min(150, (W - w) * 0.14)) };
       size.rad = parseFloat(getComputedStyle(links[0]).borderTopLeftRadius) || 0;

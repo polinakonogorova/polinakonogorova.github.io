@@ -128,24 +128,26 @@ a{color:inherit}
 .tone-violet{--card:var(--case-violet)}
 .tone-red{--card:var(--case-red)}
 .tone-pink{--card:var(--case-pink)}
-.case-card{position:relative;isolation:isolate;display:flex;flex-direction:column;width:var(--card-w);height:var(--card-h);padding:var(--space-30);border-radius:var(--radius);overflow:hidden;background:var(--ink);color:var(--on-dark);font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.case-card{position:relative;isolation:isolate;display:flex;flex-direction:column;width:var(--card-w);height:var(--card-h);padding:var(--space-24);border-radius:var(--radius);overflow:hidden;background:var(--ink);color:var(--on-dark);font-size:16px;line-height:20px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
 .case-card.tone-orange{background:var(--highlight);color:var(--on-light)}
-.case-card img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.case-card img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:top;-webkit-user-drag:none}
 .case-card h3{font:inherit;letter-spacing:inherit;text-wrap:wrap}
-.case-card h3 span{display:block;max-width:300px;margin-top:var(--space-12)}
+.case-card h3 span{display:block;max-width:300px;margin-top:var(--space-8)}
 .case-card .meta{display:flex;justify-content:space-between;gap:var(--space-16);margin-top:auto}
-.case-big{display:block;margin-left:-.04em;font-size:88px;line-height:.9;font-weight:500;letter-spacing:-.065em;white-space:nowrap}
-.case-big.is-long{font-size:67px;line-height:80px}
-.case-big.is-words{max-width:300px;font-size:56px;line-height:52px;white-space:normal}
+.case-big{display:block;margin-left:-.04em;font-size:64px;line-height:.8;font-weight:500;letter-spacing:-.065em;white-space:nowrap}
+.case-big.is-long{font-size:54px;line-height:58px}
+.case-big.is-words{max-width:300px;font-size:46px;line-height:44px;white-space:normal}
 
 /* Карусель: без скрипта или WebGL это обычная лента */
-.carousel{--card-w:400px;--card-h:500px;position:relative}
+#projects{scroll-margin-top:calc(var(--space-30) - var(--space-72))} /* по ссылке «Проекты» заголовок, карточка и кнопки видны вместе */
+#projects h2.t-title{margin-bottom:var(--space-30)}
+.carousel{--card-w:320px;--card-h:400px;position:relative}
 .carousel-list{display:flex;gap:var(--space-30);overflow-x:auto;padding:var(--space-30);scroll-snap-type:x mandatory}
 .carousel-list li{flex:none;scroll-snap-align:center}
 .carousel.is-on .carousel-list{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .carousel-view{display:block;width:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .carousel-view:active{cursor:grabbing}
-.carousel-ring{position:absolute;left:50%;top:calc(var(--card-h)*.6);width:calc(var(--card-w) + 14px);height:calc(var(--card-h) + 14px);transform:translate(-50%,-50%);border:3px solid var(--focus);border-radius:calc(var(--radius) + 7px);opacity:0;pointer-events:none}
+.carousel-ring{position:absolute;left:50%;top:calc(var(--card-h)*.54);width:calc(var(--card-w) + 14px);height:calc(var(--card-h) + 14px);transform:translate(-50%,-50%);border:3px solid var(--focus);border-radius:calc(var(--radius) + 7px);opacity:0;pointer-events:none}
 .carousel.is-on:has(.carousel-list a:focus-visible) .carousel-ring{opacity:1}
 .carousel-bar{position:relative;display:none;align-items:center;justify-content:center;gap:var(--space-16);margin-top:var(--space-24)}
 .carousel.is-on .carousel-bar{display:flex}
@@ -267,8 +269,9 @@ a.case-row:hover b{color:var(--accent-text)}
   .hero-facts{margin-top:0;font-size:16px;line-height:24px}
   .block{padding-block:var(--space-48)}
   .block h2.t-title{margin-bottom:var(--space-30)}
+  #projects{scroll-margin-top:0}
   .carousel{--card-w:270px;--card-h:400px}
-  .case-card{padding:var(--space-24);line-height:19px}
+  .case-card{line-height:19px}
   .case-card h3 span{margin-top:6px}
   .case-big{font-size:54px}
   .case-big.is-long{font-size:46px;line-height:56px}
