@@ -89,7 +89,10 @@ a{color:inherit}
 .is-loading .loader.is-done{opacity:0;pointer-events:none}
 .is-loading body{overflow:hidden}
 .loader-bar{width:220px;height:12px;border-radius:var(--radius);background:var(--line);overflow:hidden}
-.loader-bar i{display:block;height:100%;border-radius:inherit;background:var(--accent);animation:load 1.8s var(--ease) both}
+.loader-bar i{display:block;height:100%;border-radius:inherit;background:var(--accent);animation:load 1.9s ease-in-out both}
+.loader .mascot{width:280px;transform-origin:50% 85%}
+.loader-bar{animation:gone .3s 2s var(--ease) both}
+@keyframes gone{to{opacity:0}}
 .skip{border:0;background:none;color:var(--ink-muted);font:500 16px/24px var(--font-sans);cursor:pointer}
 @keyframes load{from{transform:translateX(-100%)}}
 .mascot{display:block;flex:none;width:220px;aspect-ratio:1}
