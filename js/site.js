@@ -2,6 +2,8 @@
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var audio = null, soundOn = false;
+  var click = new Audio(new URL('../sounds/switch.wav', document.currentScript.src)); // звук самой кнопки «Звук»
+  click.preload = 'auto';
 
   // Короткий щелчок. Звучит только после того, как посетитель сам включил звук.
   function tick(freq) {
@@ -25,7 +27,11 @@
     document.querySelectorAll('[data-sound]').forEach(function (b) { b.setAttribute('aria-pressed', on); });
   }
   function sound(el) {
-    el.addEventListener('click', function () { setSound(!soundOn); tick(660); });
+    el.addEventListener('click', function () {
+      setSound(!soundOn);
+      click.currentTime = 0;
+      click.play().catch(function () {}); // звучит и при включении, и при выключении
+    });
   }
 
   function menu(btn) {
