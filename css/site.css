@@ -139,17 +139,24 @@ a{color:inherit}
 .case-big.is-words{max-width:300px;font-size:46px;line-height:44px;white-space:normal}
 
 /* Карусель: без скрипта или WebGL это обычная лента */
-#projects{scroll-margin-top:calc(var(--space-30) - var(--space-72))} /* по ссылке «Проекты» заголовок, карточка и кнопки видны вместе */
-#projects h2.t-title{margin-bottom:var(--space-30)}
+#projects{scroll-margin-top:calc(var(--space-16) - var(--space-72))} /* по ссылке «Проекты» заголовок, карточка и кнопки видны вместе */
+#projects h2.t-title{margin-bottom:var(--space-16)}
+/* Название и теги над карточкой. В карусели подписи едут вместе с карточками, место им задаёт скрипт */
+.case-cap{display:grid;justify-items:center;gap:6px;margin-bottom:var(--space-12);text-align:center;font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em}
+.case-tags{display:flex;gap:6px}
+.case-tags span{padding:1px 10px;border-radius:99px;background:var(--surface);color:var(--ink-muted);font-size:14px;line-height:22px;font-weight:500}
+.carousel-caps{position:relative;overflow:clip;height:52px;margin-bottom:-4px;pointer-events:none}
+.carousel-caps .case-cap{position:absolute;left:50%;top:0;width:max-content;margin:0;will-change:transform}
+.carousel-caps .case-cap p{white-space:nowrap}
 .carousel{--card-w:320px;--card-h:400px;position:relative}
 .carousel-list{display:flex;gap:var(--space-30);overflow-x:auto;padding:var(--space-30);scroll-snap-type:x mandatory}
 .carousel-list li{flex:none;scroll-snap-align:center}
 .carousel.is-on .carousel-list{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .carousel-view{display:block;width:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .carousel-view:active{cursor:grabbing}
-.carousel-ring{position:absolute;left:50%;top:calc(var(--card-h)*.54);width:calc(var(--card-w) + 14px);height:calc(var(--card-h) + 14px);transform:translate(-50%,-50%);border:3px solid var(--focus);border-radius:calc(var(--radius) + 7px);opacity:0;pointer-events:none}
+.carousel-ring{position:absolute;left:50%;top:calc(var(--card-h)*.54 + 48px);width:calc(var(--card-w) + 14px);height:calc(var(--card-h) + 14px);transform:translate(-50%,-50%);border:3px solid var(--focus);border-radius:calc(var(--radius) + 7px);opacity:0;pointer-events:none}
 .carousel.is-on:has(.carousel-list a:focus-visible) .carousel-ring{opacity:1}
-.carousel-bar{position:relative;display:none;align-items:center;justify-content:center;gap:var(--space-16);margin-top:var(--space-24)}
+.carousel-bar{position:relative;display:none;align-items:center;justify-content:center;gap:var(--space-16);margin-top:var(--space-12)}
 .carousel.is-on .carousel-bar{display:flex}
 .carousel-bar .btn{width:48px;min-height:48px}
 .carousel-bar .btn--open{width:56px;min-height:56px;box-shadow:inset 0 0 0 5px var(--ground);border:1px solid var(--surface)}

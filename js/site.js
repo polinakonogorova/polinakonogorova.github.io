@@ -134,6 +134,9 @@
     var view = document.createElement('canvas'), ring = document.createElement('div');
     view.className = 'carousel-view'; ring.className = 'carousel-ring';
     view.setAttribute('aria-hidden', 'true');
+    // Копии подписей для глаз; настоящие остаются в списке для скринридера
+    var caps = document.createElement('div'), labels = links.map(function (a) { return caps.appendChild(a.parentNode.querySelector('.case-cap').cloneNode(true)); });
+    caps.className = 'carousel-caps'; caps.setAttribute('aria-hidden', 'true');
     var g = shader(view, LENS, ['tex', 'view', 'card', 'dpr', 'd', 'edge', 'reach', 'small', 'seed', 'time', 'push', 'rad']);
     if (!g) return null; // без WebGL остаётся обычная лента
     var gl = g.gl, u = g.u, textures = [], out = root.querySelector('output'), size = {};
@@ -181,6 +184,12 @@
           gl.uniform1f(u.d, c[0]); gl.uniform1f(u.seed, c[1] * 7.7);
           gl.drawArrays(gl.TRIANGLES, 0, 3);
         });
+      labels.forEach(function (el, i) {
+        var d = offset(i), a = Math.abs(d), side = size.W < 1200 ? 0 : 0.85; // на узком экране у соседних карточек видно только край, подпись есть у средней
+        var show = a <= 1 ? 1 + (side - 1) * Math.min(1, side ? a : a * 2) : side * Math.max(0, 1 - (a - 1) * 2);
+        el.style.opacity = show; el.style.visibility = show ? 'visible' : 'hidden';
+        el.style.transform = 'translateX(calc(-50% + ' + (d * (size.edge + size.w * size.small / 2)).toFixed(1) + 'px))';
+      });
       var now = Math.round(pos);
       if (now !== last) { last = now; tick(); }
       var card = links[mod(now)], soon = !card.hasAttribute('href'), title = card.querySelector('h3').textContent.replace(/\s+/g, ' ');
@@ -253,14 +262,14 @@
     // Снимки делаем, когда готовы шрифт и рисунки. Если браузер запретит, остаётся лента.
     Promise.all([document.fonts.load('600 24px Manrope', 'Кейс 1'), document.fonts.load('500 18px Manrope', 'Кейс 1')]
       .concat(links.map(function (a) { return a.querySelector('img').decode(); }))).then(function () {
-      root.insertBefore(view, bar); root.appendChild(ring); root.classList.add('is-on');
+      root.insertBefore(caps, bar); root.insertBefore(view, bar); root.appendChild(ring); root.classList.add('is-on');
       build();
       new ResizeObserver(build).observe(root);
       if (!calm.matches) new IntersectionObserver(function (e) {
         var now = e[e.length - 1].isIntersecting;
         if (now && !alive) { alive = true; requestAnimationFrame(sway); } else if (!now) alive = false;
       }).observe(view);
-    }).catch(function () { view.remove(); ring.remove(); root.classList.remove('is-on'); });
+    }).catch(function () { caps.remove(); view.remove(); ring.remove(); root.classList.remove('is-on'); });
     return { go: go, toCard: toCard };
   }
 
