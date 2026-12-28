@@ -140,9 +140,9 @@ a{color:inherit}
 
 /* Карусель: без скрипта или WebGL это обычная лента */
 #projects{scroll-margin-top:calc(var(--space-16) - var(--space-72))} /* по ссылке «Проекты» заголовок, карточка и кнопки видны вместе */
-#projects h2.t-title{margin-bottom:var(--space-16)}
+#projects h2.t-title{margin-bottom:clamp(24px,100svh - 640px,64px)} /* на низком экране отступ меньше, чтобы кнопки оставались видны */
 /* Название и теги над карточкой. В карусели подписи едут вместе с карточками, место им задаёт скрипт */
-.case-cap{display:grid;justify-items:center;gap:6px;margin-bottom:var(--space-12);text-align:center;font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em}
+.case-cap{display:grid;justify-items:center;gap:6px;margin-bottom:var(--space-12);text-align:center;font-size:16px;line-height:22px;font-weight:500;letter-spacing:-.01em}
 .case-tags{display:flex;gap:6px}
 .case-tags span{padding:1px 10px;border-radius:99px;background:var(--surface);color:var(--ink-muted);font-size:14px;line-height:22px;font-weight:500}
 .carousel-caps{position:relative;overflow:clip;height:52px;margin-bottom:-4px;pointer-events:none}
@@ -161,21 +161,8 @@ a{color:inherit}
 .carousel-bar .btn{width:48px;min-height:48px}
 .carousel-bar .btn--open{width:56px;min-height:56px;box-shadow:inset 0 0 0 5px var(--ground);border:1px solid var(--surface)}
 .carousel-bar .btn--open[aria-disabled=true]{color:var(--ink-muted);background:var(--surface);cursor:default}
-.carousel>output{display:block;min-height:24px;margin-top:var(--space-12);text-align:center;font-variant-numeric:tabular-nums}
-
-/* Все проекты списком */
-.all{margin-top:var(--space-24)}
-.all summary{display:flex;width:fit-content;margin-inline:auto;list-style:none}
-.all summary::-webkit-details-marker{display:none}
-.all .on,.all[open] .off{display:none}
-.all[open] .on{display:inline}
-.case-list{margin-top:var(--space-24)}
-.case-list li+li{border-top:1px solid var(--line)}
-.case-row{display:grid;grid-template-columns:30px 1.4fr 1fr 8em 3em;gap:var(--space-16);align-items:center;padding-block:var(--space-24);text-decoration:none}
-.case-row i{width:30px;height:30px;border-radius:50%;background:var(--card)}
-.case-row b{transition:color var(--duration-fast) var(--ease)}
-a.case-row:hover b{color:var(--accent-text)}
-.case-row span:last-child{text-align:right}
+/* Номер кейса слышит только скринридер */
+.carousel>output{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Чем помогу */
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-30);align-items:start}
@@ -283,10 +270,6 @@ a.case-row:hover b{color:var(--accent-text)}
   .case-big{font-size:54px}
   .case-big.is-long{font-size:46px;line-height:56px}
   .case-big.is-words{font-size:42px;line-height:40px}
-  .case-row{grid-template-columns:30px 1fr auto;gap:var(--space-4) var(--space-12)}
-  .case-row span:nth-of-type(1){grid-area:2/2}
-  .case-row span:nth-of-type(2){grid-area:3/2}
-  .case-row span:nth-of-type(3){grid-area:1/3}
   .service{border-radius:var(--radius)}
   .case{gap:var(--space-48);padding-bottom:var(--space-48)}
   .case-header{margin-top:var(--space-30)}

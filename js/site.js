@@ -185,8 +185,7 @@
           gl.drawArrays(gl.TRIANGLES, 0, 3);
         });
       labels.forEach(function (el, i) {
-        var d = offset(i), a = Math.abs(d), side = size.W < 1200 ? 0 : 0.85; // на узком экране у соседних карточек видно только край, подпись есть у средней
-        var show = a <= 1 ? 1 + (side - 1) * Math.min(1, side ? a : a * 2) : side * Math.max(0, 1 - (a - 1) * 2);
+        var d = offset(i), show = Math.max(0, 1 - Math.abs(d) * 2); // подпись есть только у средней карточки
         el.style.opacity = show; el.style.visibility = show ? 'visible' : 'hidden';
         el.style.transform = 'translateX(calc(-50% + ' + (d * (size.edge + size.w * size.small / 2)).toFixed(1) + 'px))';
       });
