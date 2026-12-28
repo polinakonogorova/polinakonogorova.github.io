@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI smart search для корпоративного сайта — Полина Коногорова</title>
+<meta name="description" content="Запустили AI-помощника на основе RAG для поиска по корпоративному сайту. Время поиска информации о продуктах сократилось на 30%.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI smart search для корпоративного сайта — Полина Коногорова">
+<meta property="og:description" content="Запустили AI-помощника на основе RAG для поиска по корпоративному сайту. Время поиска информации о продуктах сократилось на 30%.">
+<meta property="og:url" content="https://polinakonogorova.github.io/cases/ai-search.html">
+<meta property="og:image" content="https://polinakonogorova.github.io/images/og-ai-search.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=7">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">К содержанию</a>
+
+<dialog class="menu" aria-label="Меню">
+  <button class="btn btn--float menu-close" type="button" aria-label="Закрыть меню"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <canvas class="mascot" role="img" aria-label="Маскот: стеклянная капля"></canvas>
+  <a href="../index.html#projects">Проекты</a>
+  <a href="../index.html#help">Чем помогу</a>
+  <a href="#contacts">Контакты</a>
+</dialog>
+
+<div class="wrap">
+  <header class="header">
+      <a class="intro" href="../index.html">
+        <img src="../images/portrait.webp" alt="Портрет Полины Коногоровой" width="72" height="72">
+        <div>
+          <p class="t-card">Полина Коногорова</p>
+          <p class="t-small muted">Web Product Manager, AI Product Builder</p>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <div class="menu-bar">
+          <a href="../index.html#projects">Проекты</a>
+          <a href="../index.html#help">Чем помогу</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+        <button class="btn btn--float btn--icon" type="button" data-sound aria-pressed="false" aria-label="Звук"><svg class="icon i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6a8.4 8.4 0 0 1 0 12"/></svg><svg class="icon i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+        <button class="btn btn--float menu-open" type="button" data-menu aria-label="Открыть меню"><i></i></button>
+      </nav>
+  </header>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <article class="case">
+  <header class="case-header">
+    <a class="link back" href="../index.html#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Все проекты</a>
+    <div>
+      <h1 class="t-title">AI smart search для корпоративного сайта</h1>
+      <p class="t-lead">Запустили AI-помощника на основе RAG для поиска по корпоративному сайту. Время поиска информации о продуктах сократилось на 30%.</p>
+    </div>
+    <div class="stack">
+      <p>Стек</p>
+      <ul><li>RAG</li><li>JTBD</li><li>User stories</li><li>Miro</li><li>Claude Code</li><li>Git</li><li>PostHog</li><li>Jira</li></ul>
+    </div>
+    <dl class="facts">
+      <div><dt>Компания</dt><dd>Рубитех</dd></div>
+      <div><dt>Год</dt><dd>2026</dd></div>
+      <div><dt>Направление</dt><dd>AI, поиск</dd></div>
+    </dl>
+    <img class="cover" src="../images/covers/ai-search-wide.webp" width="2560" height="960" alt="" fetchpriority="high">
+  </header>
+
+  <div class="sections">
+    <section class="case-section">
+      <h2 class="t-heading">Задача</h2>
+      <div>
+        <p>Рубитех — ИТ-вендор со сложными продуктами. Ключевым сегментам аудитории нужно было упростить поиск информации, и одного UX для этого не хватало.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">Моя роль</h2>
+      <div>
+        <p>Определила архитектуру поиска, подобрала модель и управляла бюджетом. Отвечала за качество и оценку ответов и за UX раздела. Настраивала evals: проверки кодом и LLM judge.</p>
+        <p>Со мной работали два разработчика, три дизайнера, команда бренда и PR (4 человека), ИБ и ДИТ (6 человек).</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">Решения</h2>
+      <div>
+        <ul>
+          <li><strong>Два сценария вместо одного.</strong> Внедрила два сценария ответа на основе метапозиций. Агент не только отвечает на вопрос, но и побуждает к полезному действию. Для B2B это особенно важно.</li>
+          <li><strong>Ссылка на источник.</strong> Вместе с точным значением помощник показывает документ, откуда оно взято. Так ответ можно проверить, а индексом удобнее управлять.</li>
+          <li><strong>Модель по качеству и цене.</strong> Сравнивала качество ответов и стоимость запросов, определила лимиты использования.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">Как проверяла качество</h2>
+      <div>
+        <p>На основе целей бизнеса и интервью со стейкхолдерами разработала метапромпт и систему оценки ответов (evaluation system). В неё вошли 10 проверочных вопросов и гардрейлы.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="steps">
+    <h2 class="t-heading">Как работает поиск</h2>
+    <ol>
+      <li><span class="t-small muted">1</span><h3 class="t-card">Запрос</h3><p>«Как подобрать решение?»</p></li>
+      <li><span class="t-small muted">2</span><h3 class="t-card">База знаний</h3><p>Страницы сайта, PDF, Excel и Word.</p></li>
+      <li><span class="t-small muted">3</span><h3 class="t-card">Ответ</h3><p>Точное значение или понятный следующий шаг.</p></li>
+      <li><span class="t-small muted">4</span><h3 class="t-card">Источник</h3><p>Ссылка на документ с этими данными.</p></li>
+    </ol>
+  </section>
+
+  <section class="steps">
+    <h2 class="t-heading">Два сценария ответа</h2>
+    <ul class="is-two">
+      <li><h3 class="t-card">Уточнить параметр</h3><p>Помощник даёт точное значение и ссылку на документ.</p></li>
+      <li><h3 class="t-card">Подобрать решение</h3><p>Помощник предлагает перейти к расчёту или консультации.</p></li>
+    </ul>
+  </section>
+
+  <section class="result">
+    <b class="t-number">−30%</b>
+    <p>Время поиска информации о продуктах сократилось на 30%, его считала по тепловым картам и юзабилити-тестам.</p>
+  </section>
+
+  <div class="sections">
+    <section class="case-section">
+      <h2 class="t-heading">Результат</h2>
+      <div>
+        <p>Помощник запущен и ищет по сайту и трём форматам документов: PDF, Excel и Word. Точность ответов и попадание в ожидания — 90%.</p>
+        <p>После релиза собрала обратную связь у стейкхолдеров и клиентов. Смотрела, получили ли они ответ сразу или материал пришлось дозапрашивать.</p>
+      </div>
+    </section>
+  </div>
+
+  <a class="next" style="--next:#b02415" href="rubytech.html">
+    <div>
+      <p>Следующий кейс</p>
+      <h2 class="t-title">Перезапуск корпоративного сайта Рубитеха</h2>
+      <p>38 страниц на 6 шаблонах</p>
+    </div>
+    <img src="../images/covers/rubytech.webp" width="1200" height="1620" alt="" loading="lazy">
+  </a>
+  </article>
+</div>
+
+<div class="wrap">
+  <section class="contact" id="contacts">
+    <div>
+      <h2 class="t-title">Давайте работать вместе</h2>
+      <p>Открыта к новым проектам и предложениям. Напишите любым удобным способом</p>
+      <div class="row">
+        <a class="btn btn--light" href="https://t.me/kudkudad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5M21 4l-4 16-8-6.5M21 4L9 13.5V20l3.5-4"/></svg>Написать в TG</a>
+        <a class="btn btn--raised" href="mailto:pikonogorova@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 8l8 6 8-6"/></svg>Написать на почту</a>
+      </div>
+    </div>
+    <canvas class="mascot" role="img" aria-label="Маскот: стеклянная капля"></canvas>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-who">
+      <p class="t-card">Полина Коногорова</p>
+      <p class="footer-sub">Web Product Manager, AI Product Builder</p>
+    </div>
+    <nav aria-label="Разделы в подвале">
+      <p class="footer-sub">Разделы</p>
+      <ul>
+        <li><a href="../index.html#projects">Проекты</a></li>
+        <li><a href="../index.html#help">Чем помогу</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-sub">Связаться</p>
+      <ul>
+        <li><a href="https://t.me/kudkudad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5M21 4l-4 16-8-6.5M21 4L9 13.5V20l3.5-4"/></svg>Telegram</a></li>
+        <li><a href="mailto:pikonogorova@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 8l8 6 8-6"/></svg>Почта</a></li>
+      </ul>
+    </div>
+    <div class="footer-end"><span>2026</span><a href="#top">Наверх<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+</footer>
+
+<script src="../js/site.js?v=7"></script>
+</body>
+</html>
