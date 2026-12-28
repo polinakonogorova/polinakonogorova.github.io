@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск и фильтры в каталоге недвижимости — Полина Коногорова</title>
+<meta name="description" content="Обновили фильтры и выдачу каталога. Конверсия из каталога в просмотр проекта выросла на 50%.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Поиск и фильтры в каталоге недвижимости — Полина Коногорова">
+<meta property="og:description" content="Обновили фильтры и выдачу каталога. Конверсия из каталога в просмотр проекта выросла на 50%.">
+<meta property="og:url" content="https://polinakonogorova.github.io/cases/filters.html">
+<meta property="og:image" content="https://polinakonogorova.github.io/images/og-filters.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">К содержанию</a>
+
+<dialog class="menu" aria-label="Меню">
+  <button class="btn btn--float menu-close" type="button" aria-label="Закрыть меню"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <canvas class="mascot" role="img" aria-label="Маскот: стеклянная капля"></canvas>
+  <a href="../index.html#projects">Проекты</a>
+  <a href="../index.html#help">Чем помогу</a>
+  <a href="#contacts">Контакты</a>
+</dialog>
+
+<div class="wrap">
+  <header class="header">
+      <a class="intro" href="../index.html">
+        <img src="../images/portrait.webp" alt="Портрет Полины Коногоровой" width="72" height="72">
+        <div>
+          <p class="t-card">Полина Коногорова</p>
+          <p class="t-small muted">Web Product Manager, AI Product Builder</p>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <div class="menu-bar">
+          <a href="../index.html#projects">Проекты</a>
+          <a href="../index.html#help">Чем помогу</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+        <button class="btn btn--float btn--icon" type="button" data-sound aria-pressed="false" aria-label="Звук"><svg class="icon i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6a8.4 8.4 0 0 1 0 12"/></svg><svg class="icon i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+        <button class="btn btn--float menu-open" type="button" data-menu aria-label="Открыть меню"><i></i></button>
+      </nav>
+  </header>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <article class="case">
+  <header class="case-header">
+    <a class="link back" href="../index.html#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Все проекты</a>
+    <div>
+      <h1 class="t-title">Поиск и фильтры в каталоге недвижимости</h1>
+      <p class="t-lead">Обновили фильтры и выдачу каталога. Конверсия из каталога в просмотр проекта выросла на 50%, конверсия в заявку — с 0,6 до 1%. Сделали за один двухнедельный спринт командой из пяти человек.</p>
+    </div>
+    <div class="stack">
+      <p>Стек</p>
+      <ul><li>CJM</li><li>JTBD</li><li>User stories</li><li>RICE</li><li>CustDev</li><li>Figma</li><li>Я. Метрика</li></ul>
+    </div>
+    <dl class="facts">
+      <div><dt>Компания</dt><dd>Whitewill</dd></div>
+      <div><dt>Год</dt><dd>2025</dd></div>
+      <div><dt>Направление</dt><dd>UX, продукт</dd></div>
+      <div><dt>Сайт</dt><dd><a class="link" href="https://abudhabi.whitewill.ae/ru/developments" target="_blank" rel="noopener">Открыть каталог<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></dd></div>
+    </dl>
+    <img class="cover" src="../images/covers/filters-wide.webp" width="2560" height="960" alt="" fetchpriority="high">
+  </header>
+
+  <div class="sections">
+    <section class="case-section">
+      <h2 class="t-heading">Задача</h2>
+      <div>
+        <p>Главная функция сайта недвижимости — помочь подобрать объект. У пользователей это получалось не всегда. Нужно было понять, что им мешает, и довести их до целевого действия: заявки или скачивания презентации.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">Как нашла проблему</h2>
+      <div>
+        <p>Изучила воронку. После выбора типа недвижимости в карточку проекта переходило всего 10% посетителей.</p>
+        <p>Чтобы понять причину, посмотрела карты кликов и записи сессий. В фильтрах пользователи регулярно делали паузы и зависали на отдельных пунктах. Из каталога они почти не переходили на страницы проектов. Это могло говорить о том, что люди не видят нужную им выдачу.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">Гипотеза</h2>
+      <div>
+        <p>Если упростить выбор типа недвижимости, на 40% больше людей найдут подходящие предложения и откроют страницу проекта.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">Моя роль</h2>
+      <div>
+        <p>Инициировала переработку фильтров, нашла проблемный шаг и сформулировала гипотезу. До разработки показала прототип на пяти кастдевах, собрала обратную связь и довела решение до релиза.</p>
+        <p>В команде были я, техлид, QA и два разработчика.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">Решение</h2>
+      <div>
+        <p>Не стала придумывать свою механику с нуля. Взяла лучшие практики конкурентов и адаптировала под наш каталог.</p>
+        <ul>
+          <li><strong>Новые фильтры.</strong> Добавила выбор по типу недвижимости и виду владения.</li>
+          <li><strong>Точная выдача.</strong> Настроила связь фильтров с базой данных, чтобы результаты лучше соответствовали выбранным условиям.</li>
+          <li><strong>На один шаг меньше.</strong> Лента обновляется сразу после выбора пункта, поэтому кнопка «Найти» больше не нужна.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="shots">
+    <figure class="is-wide">
+      <picture><source media="(max-width:760px)" srcset="../images/filters/type-phone.webp" width="640" height="536"><img src="../images/filters/type.webp" width="1280" height="800" alt="Каталог новостроек Абу-Даби, открыт список с типами объекта" loading="lazy"></picture>
+      <figcaption>Тип объекта стоит первым в строке фильтров. Выбранное условие сразу появляется отдельной меткой.</figcaption>
+    </figure>
+    <figure class="is-wide">
+      <picture><source media="(max-width:760px)" srcset="../images/filters/window-phone.webp" width="619" height="663"><img src="../images/filters/window.webp" width="1220" height="663" alt="Окно с фильтрами: цена, площадь, этаж, срок сдачи" loading="lazy"></picture>
+      <figcaption>Остальные условия собраны в одном окне. Кнопка внизу сразу показывает, сколько вариантов найдено.</figcaption>
+    </figure>
+    <figure>
+      <picture><source media="(max-width:760px)" srcset="../images/filters/results-phone.webp" width="640" height="536"><img src="../images/filters/results.webp" width="1280" height="800" alt="Выдача каталога после выбора вилл" loading="lazy"></picture>
+      <figcaption>Выбраны виллы: вместо 213 предложений в выдаче остаётся 16.</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/filters/object.webp" width="1280" height="800" alt="Страница комплекса Saadiyat Lagoons" loading="lazy">
+      <figcaption>Из выдачи посетитель переходит на страницу комплекса.</figcaption>
+    </figure>
+  </div>
+
+  <section class="phones">
+    <div>
+      <h2 class="t-heading">На телефоне</h2>
+      <p>Все фильтры открываются одной кнопкой, а предложения идут одной лентой.</p>
+    </div>
+    <div class="phones-screens">
+      <img src="../images/filters/mobile-1.webp" width="684" height="1240" alt="Каталог на телефоне" loading="lazy">
+      <img src="../images/filters/mobile-2.webp" width="684" height="1240" alt="Карточка комплекса в выдаче на телефоне" loading="lazy">
+    </div>
+  </section>
+
+  <section class="result">
+    <b class="t-number">+50%</b>
+    <p>Конверсия из каталога в просмотр карточки или страницы проекта выросла на 50%. Люди чаще находили подходящий проект и могли подробно его изучить. Заявку можно оставить и в карточке, и на странице проекта, если она есть.</p>
+  </section>
+
+  <div class="sections">
+    <section class="case-section">
+      <h2 class="t-heading">Результат</h2>
+      <div>
+        <p>Изменения выкатили во втором квартале 2025 года, а сравнивали с четвёртым кварталом того же года. A/⁠B-⁠теста не было.</p>
+        <p>Выросли и заявки: конверсия в заявку поднялась с 0,6 до 1%.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">Что сделала бы иначе</h2>
+      <div>
+        <p>Сейчас я бы проверила такое изменение A/⁠B-⁠тестом. Тогда было бы точно видно, какую часть роста дали фильтры, а какую сезон и другие изменения на сайте.</p>
+      </div>
+    </section>
+  </div>
+
+  <a class="next" style="--next:#1a0a06" href="dubai.html">
+    <div>
+      <p>Следующий кейс</p>
+      <h2 class="t-title">Классифайд для подбора недвижимости в Дубае</h2>
+      <p>2 500 лидов за год</p>
+    </div>
+    <img src="../images/covers/dubai.webp" width="1200" height="1620" alt="" loading="lazy">
+  </a>
+  </article>
+</div>
+
+<div class="wrap">
+  <section class="contact" id="contacts">
+    <div>
+      <h2 class="t-title">Давайте работать вместе</h2>
+      <p>Открыта к новым проектам и предложениям. Напишите любым удобным способом</p>
+      <div class="row">
+        <a class="btn btn--light" href="https://t.me/kudkudad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5M21 4l-4 16-8-6.5M21 4L9 13.5V20l3.5-4"/></svg>Написать в TG</a>
+        <a class="btn btn--raised" href="mailto:pikonogorova@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 8l8 6 8-6"/></svg>Написать на почту</a>
+      </div>
+    </div>
+    <canvas class="mascot" role="img" aria-label="Маскот: стеклянная капля"></canvas>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-who">
+      <p class="t-card">Полина Коногорова</p>
+      <p class="footer-sub">Web Product Manager, AI Product Builder</p>
+    </div>
+    <nav aria-label="Разделы в подвале">
+      <p class="footer-sub">Разделы</p>
+      <ul>
+        <li><a href="../index.html#projects">Проекты</a></li>
+        <li><a href="../index.html#help">Чем помогу</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-sub">Связаться</p>
+      <ul>
+        <li><a href="https://t.me/kudkudad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5M21 4l-4 16-8-6.5M21 4L9 13.5V20l3.5-4"/></svg>Telegram</a></li>
+        <li><a href="mailto:pikonogorova@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 8l8 6 8-6"/></svg>Почта</a></li>
+      </ul>
+    </div>
+    <div class="footer-end"><span>2026</span><a href="#top">Наверх<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>

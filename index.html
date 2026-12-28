@@ -1,526 +1,226 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Полина Коногорова — Web Project Manager &amp; Digital Product Manager</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="portfolio.css?v=14">
-<style>
-  @media (min-width:901px){
-    /* Align the first line’s visible capitals with the education card border. */
-    #about .about-lead-col{padding-top:0}
-    #aboutHeading{margin-top:-.17em}
-  }
-  .result-team{grid-column:1 / -1;text-align:center}
-  @media (max-width:700px){.result-team{text-align:left}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полина Коногорова — Web Product Manager, AI Product Builder</title>
+<meta name="description" content="Развиваю B2B и B2C веб-продукты, которые помогают бизнесу выходить на новые рынки, привлекать клиентов и автоматизировать процессы.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Полина Коногорова — Web Product Manager, AI Product Builder">
+<meta property="og:description" content="Развиваю B2B и B2C веб-продукты, которые помогают бизнесу выходить на новые рынки, привлекать клиентов и автоматизировать процессы.">
+<meta property="og:url" content="https://polinakonogorova.github.io/">
+<meta property="og:image" content="https://polinakonogorova.github.io/images/og-dubai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>
+  // Загрузка с маскотом: только при первом визите, без якоря в адресе и если анимация не отключена
+  try {
+    if (!localStorage.getItem('visited') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-loading');
+    localStorage.setItem('visited', '1');
+  } catch (e) {}
+</script>
 </head>
+<body id="top">
+<div class="loader">
+  <canvas class="mascot" role="img" aria-label="Маскот: стеклянная капля"></canvas>
+  <div class="loader-bar"><i></i></div>
+  <button class="skip" type="button">Пропустить</button>
+</div>
+<a class="skip-link" href="#main">К содержанию</a>
 
-<body>
+<dialog class="menu" aria-label="Меню">
+  <button class="btn btn--float menu-close" type="button" aria-label="Закрыть меню"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <canvas class="mascot" role="img" aria-label="Маскот: стеклянная капля"></canvas>
+  <a href="#projects">Проекты</a>
+  <a href="#help">Чем помогу</a>
+  <a href="#contacts">Контакты</a>
+</dialog>
 
-<!-- ============ HERO ============ -->
-<section class="hero-section" id="top">
-  <div class="hero-vignette"></div>
-
-  <nav class="hero-nav">
-    <div class="hero-nav-inner liquid-glass">
-      <div class="nav-links"><a href="#about">Обо мне</a><a href="#help">Чем помогу</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a></div>
-      <div class="nav-right">
-        <a class="nav-cta liquid-glass-strong" href="https://t.me/kudkudad" target="_blank" rel="noopener">Написать в TG</a>
-      </div>
-    </div>
-  </nav>
-
-  <div class="hero-title-wrap" id="heroTitleWrap">
-    <h1 class="hero-title">Полина<br>Коногорова</h1>
-    <div class="hero-eyebrow">Web Project Manager / Digital Product Manager</div>
-    <p class="hero-lead">Развиваю B2B и B2C веб-продукты, которые помогают бизнесу выходить на новые рынки, привлекать клиентов и автоматизировать процессы.</p>
-    <div class="hero-head-wrap" id="heroHeadWrap">
-      <img src="portrait-1.png" width="640" height="640" fetchpriority="high" alt="Полина Коногорова">
-    </div>
-
-    <div class="hero-bottom" id="heroBottom">
-      <div class="hero-center-buttons">
-        <a class="btn-primary" href="https://t.me/kudkudad" target="_blank" rel="noopener">
-          <span style="position:relative;z-index:1;">Написать в TG</span>
-        </a>
-        <a class="btn-secondary liquid-glass" href="#projects">Смотреть проекты</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="scroll-cue">
-    <span>Скролл</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-  </div>
-</section>
-
-
-<!-- ============ ABOUT ============ -->
-<section class="page" id="about">
-  <div class="container about-grid">
-    <div class="about-lead-col">
-      <h2 class="headline pull-up" id="aboutHeading">
-        <span class="pull-word" style="transition-delay:0s">Архитектор</span>
-        <span class="pull-word" style="transition-delay:.06s">продукта</span>
-        <span class="pull-word" style="transition-delay:.12s">и</span>
-        <span class="pull-word" style="transition-delay:.18s">аналитик</span>
-        <span class="pull-word" style="transition-delay:.24s">с</span>
-        <span class="pull-word" style="transition-delay:.3s">дизайнерским</span>
-        <span class="pull-word" style="transition-delay:.36s">мышлением.</span>
-      </h2>
-      <p class="lede">Делаю сложное простым; лидер, который слышит команду. За последние 4 года запустила 50+ digital-проектов: сайты, лендинги и продуктовые фичи для команд и заказчиков.</p>
-      <p class="lede">Беру на себя весь процесс от идеи до релиза. Мне важно, чтобы каждый в команде понимал свою задачу, сроки и то, как его работа повлияет на конечный результат.</p>
-      <p class="lede">Люблю быть в роли идеолога проекта. У меня большая насмотренность, я глубоко погружаюсь в продукт и часто предлагаю свежие решения для привычных задач.</p>
-
-      <div class="stat-row liquid-glass">
-        <div class="stat-card">
-          <span class="stat-num">4+ года</span>
-          <span class="stat-label">опыта в управлении digital-проектами</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num">50+</span>
-          <span class="stat-label">реализованных проектов</span>
+<div class="wrap">
+  <header class="header">
+      <div class="intro">
+        <img src="images/portrait.webp" alt="Портрет Полины Коногоровой" width="72" height="72">
+        <div>
+          <p class="t-card">Полина Коногорова</p>
+          <p class="t-small muted">Web Product Manager, AI Product Builder</p>
         </div>
       </div>
-    </div>
-
-    <div>
-      <div class="edu-block liquid-glass fade-up">
-        <div class="edu-block-label">Образование</div>
-        <div class="edu-item">
-          <div class="edu-main"><span class="edu-tag">Высшее</span><span class="edu-text">ГУУ, бренд-менеджер</span></div>
-          <span class="edu-year">2024</span>
+      <nav class="nav" aria-label="Разделы">
+        <div class="menu-bar">
+          <a href="#projects">Проекты</a>
+          <a href="#help">Чем помогу</a>
+          <a href="#contacts">Контакты</a>
         </div>
-        <div class="edu-item">
-          <div class="edu-main"><span class="edu-tag">ДПО</span><span class="edu-text">Wordshop Academy, Арт-дирекшен 360</span></div>
-          <span class="edu-year">2025</span>
-        </div>
-        <div class="edu-item">
-          <div class="edu-main"><span class="edu-tag">Курсы</span><span class="edu-text">Школа менеджмента Яндекса</span></div>
-          <span class="edu-year">2026</span>
-        </div>
-      </div>
-
-      <div class="edu-block liquid-glass fade-up" style="transition-delay:.1s">
-        <div class="edu-block-label">Работаю с актуальным стеком</div>
-        <div class="stack-tags">
-          <span>Jira</span><span>CJM</span><span>JTBD</span><span>RICE</span><span>Figma</span><span>Я.Метрика</span><span>Google Ads</span><span>Topvisor</span><span>AB Tasty</span><span>AmoCRM</span><span>Roistat</span><span>HTML</span><span>SQL</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SERVICES (Чем помогу) ============ -->
-<section class="page" id="help" style="padding-top:0;">
-  <div class="container">
-    <div class="section-header-center">
-      <div class="eyebrow">Чем помогу</div>
-      <h2 class="headline pull-up" id="helpHeading">
-        <span class="pull-word" style="transition-delay:0s">От</span>
-        <span class="pull-word" style="transition-delay:.06s">идеи</span>
-        <span class="pull-word" style="transition-delay:.12s">до</span>
-        <span class="pull-word" style="transition-delay:.18s">релиза</span>
-      </h2>
-    </div>
-
-    <div class="services-grid liquid-glass">
-      <div class="service-card">
-        <div class="service-num">01</div>
-        <h3>Запускаю веб-продукты, которые приносят результат</h3>
-        <ul class="service-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Разрабатываю проект на всех этапах: от брифа и roadmap до оценки результатов после запуска.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Управляю жизненным циклом digital-продуктов в B2B и B2C.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Проектирую UX/UI: выстраиваю смысловую архитектуру и логику сценариев, чтобы продукт был понятен с первого клика.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Встраиваю AI-инструменты в процесс разработки, чтобы команда тратила меньше времени на SEO и контент.</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="service-num">02</div>
-        <h3>Помогаю продуктам расти</h3>
-        <ul class="service-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Работаю с воронками продаж: ищу точки кратного роста, провожу A/B-тесты, анализирую метрики DAU, WAU, MAU, CR и Bounce Rate.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Выигрываю время командам: оптимизирую воркфлоу в корпоративной CRM, зарелизив фичу с кастомной аналитикой, что освободило менеджерам 1,5 часа в день.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Запускаю полезные фичи: работаю с QA, тестирую на проде и бете.</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="service-num">03</div>
-        <h3>Довожу проекты до результата без сорванных сроков</h3>
-        <ul class="service-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Веду спринты и бэклог как продакт-оунер, отвечаю за то, чтобы фича доходила до релиза в срок.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Держу команду и заказчика в одном темпе: контролирую сроки и качество на каждом этапе.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Довела до релиза доработки внутренней CRM силами команды разработки, не строя систему с нуля.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ KEY RESULTS ============ -->
-<section class="page" id="results" style="padding-top:0;">
-  <div class="container">
-    <div class="section-header-center">
-      <div class="eyebrow">Ключевые результаты</div>
-      <h2 class="headline pull-up" id="resultsHeading">
-        <span class="pull-word" style="transition-delay:0s">Цифры,</span>
-        <span class="pull-word" style="transition-delay:.06s">которые</span>
-        <span class="pull-word" style="transition-delay:.12s">говорят</span>
-        <span class="pull-word" style="transition-delay:.18s">сами</span>
-        <span class="pull-word" style="transition-delay:.24s">за</span>
-        <span class="pull-word" style="transition-delay:.3s">себя</span>
-      </h2>
-    </div>
-
-    <div class="results-grid liquid-glass">
-      <div class="result-card">
-        <span class="result-num">12 000</span>
-        <p class="result-label">лидов за год привлёк сайт Whitewill для подбора недвижимости в Дубае</p>
-      </div>
-      <div class="result-card">
-        <span class="result-num">+20%</span>
-        <p class="result-label">рост конверсии и −10% отказов на международных сайтах по итогам анализа воронки</p>
-      </div>
-      <div class="result-card">
-        <span class="result-num">90%</span>
-        <p class="result-label">экономия времени на SEO и контент — благодаря внедрению AI-инструментов в маркетинг</p>
-      </div>
-      <div class="result-card">
-        <span class="result-num">MENA</span>
-        <p class="result-label">экспансия на новый рынок через цифровые продукты</p>
-      </div>
-      <div class="result-card result-team">
-        <span class="result-num">15+ человек</span>
-        <p class="result-label">в проектных командах, которыми я управляла</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
-<section class="page" id="projects" style="padding-top:0;">
-  <div class="container">
-    <div class="section-header-center">
-      <div class="eyebrow">Работы</div>
-      <h2 class="headline">Проекты</h2>
-    </div>
-
-    <div class="projects-grid">
-      <article class="project-card-flip liquid-glass fade-up">
-        <div class="project-card-inner">
-          <div class="project-card-front">
-            <div class="project-img">
-              <video muted playsinline loop preload="none" poster="assets/dubai.webp" data-src="assets/dubai-scroll.mp4" aria-label="Прокрутка сайта Whitewill в Дубае"></video>
-              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
-            </div>
-            <div class="project-info">
-              <h3>Сайт для подбора недвижимости в Дубае</h3>
-              <p>Как помочь покупателю выбрать недвижимость в Дубае, если он ещё не определился с районом и застройщиком?</p>
-              <strong class="project-metric">12 000 лидов за год</strong>
-              <div class="project-tags"><span>Whitewill</span><span>Дубай</span><span>Web</span></div>
-            </div>
-          </div>
-          <div class="project-card-back liquid-glass-strong" inert>
-            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-            <h3>Сайт для подбора недвижимости в Дубае</h3>
-            <div class="project-back-label">Задача</div>
-            <p class="project-back-result">На одном сайте нужно было учесть разные сценарии покупки. Одни клиенты искали конкретный проект, другие выбирали жильё для себя или инвестиций.</p>
-            <div class="project-back-label">Моя роль</div>
-            <ul class="project-back-list">
-              <li>Вела проект от разработки структуры и контента до запуска.</li>
-              <li>Вместе с командой предусмотрела поиск по застройщику и подборки по целям покупки, от вилл для семьи до квартир для сдачи в аренду.</li>
-              <li>На первом экране предложили общий каталог, а в каждой подборке — форму для получения тематического каталога.</li>
-            </ul>
-            <div class="project-back-label">Результат</div>
-            <p class="project-back-result">За год сайт Whitewill привлёк 12 000 лидов.</p>
-            <div class="project-links"><a class="project-back-link" href="https://properties-in-dubai.whitewill.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
-          </div>
-        </div>
-      </article>
-      <article class="project-card-flip liquid-glass fade-up">
-        <div class="project-card-inner">
-          <div class="project-card-front">
-            <div class="project-img">
-              <img loading="lazy" decoding="async" alt="" src="assets/rubytech-corporate.webp?v=blur1">
-              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
-            </div>
-            <div class="project-info">
-              <h3>Перезапуск корпоративного сайта Рубитеха</h3>
-              <p>Как собрать все продукты группы на одном сайте и сделать его единой точкой входа для клиентов и сотрудников?</p>
-              <strong class="project-metric">38 страниц на 6 шаблонах</strong>
-              <div class="project-tags"><span>Рубитех</span><span>B2B</span><span>Web</span><span>В работе</span></div>
-            </div>
-          </div>
-          <div class="project-card-back liquid-glass-strong" inert>
-            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-            <h3>Перезапуск корпоративного сайта Рубитеха</h3>
-            <div class="project-back-label">Задача</div>
-            <p class="project-back-result">Перезапустить корпоративный сайт и упростить навигацию, чтобы клиенты и сотрудники могли быстро найти нужный продукт или услугу.</p>
-            <div class="project-back-label">Моя роль</div>
-            <ul class="project-back-list">
-              <li>Управляла проектной командой из 10+ человек, координировала работу смежных подразделений и внешних подрядчиков.</li>
-              <li>Управляла бюджетом проекта, контролировала сметы подрядчиков и распределение ресурсов между этапами разработки.</li>
-              <li>Разработала структуру сайта, спроектировала пользовательские сценарии и настроила сквозную аналитику.</li>
-              <li>Подбирала подрядчиков по дизайну, проводила ревью макетов и курировала производство контента.</li>
-              <li>Управляла бэклогом, определяла приоритеты и состав релизов, работала с ожиданиями стейкхолдеров.</li>
-              <li>На каждом этапе контролировала соответствие проекта бизнес-задачам и визуальному стилю компании.</li>
-            </ul>
-            <div class="project-back-label">Статус</div>
-            <p class="project-back-result">Проект в работе</p>
-          </div>
-        </div>
-      </article>
-      <article class="project-card-flip liquid-glass fade-up">
-        <div class="project-card-inner">
-          <div class="project-card-front">
-            <div class="project-img">
-              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild3032-3238-4361-a532-346438323766/new-om.png">
-              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
-            </div>
-            <div class="project-info">
-              <h3>Запуск сайтов Whitewill в Омане и Абу-Даби</h3>
-              <p>Как разделить региональный трафик и упростить передачу заявок в отдел продаж?</p>
-              <strong class="project-metric">+27% сессий в Омане · −10% отказов в Абу-Даби</strong>
-              <div class="project-tags"><span>Whitewill</span><span>MENA</span><span>Локализация</span></div>
-            </div>
-          </div>
-          <div class="project-card-back liquid-glass-strong" inert>
-            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-            <h3>Запуск сайтов Whitewill в Омане и Абу-Даби</h3>
-            <div class="project-back-label">Задача</div>
-            <p class="project-back-result">Покупатели из Омана и Абу-Даби попадали на дубайский сайт. Предложения разных рынков смешивались, а менеджерам приходилось уточнять регион заявки.</p>
-            <div class="project-back-label">Моя роль</div>
-            <ul class="project-back-list">
-              <li>Вместе с командой запустила отдельные сайты для двух рынков.</li>
-              <li>Адаптировала пользовательские сценарии, тексты и визуальные материалы под местных покупателей.</li>
-              <li>В Омане выстраивали SEO-структуру с нуля. В Абу-Даби переносили структуру страниц и аналитику с действующей площадки.</li>
-            </ul>
-            <div class="project-back-label">Результат</div>
-            <p class="project-back-result">В Омане число сессий выросло на 27%. В Абу-Даби глубина просмотра увеличилась на 20%, а показатель отказов снизился на 10%.</p>
-            <div class="project-links"><a class="project-back-link" href="http://whitewill.om" target="_blank" rel="noopener">Сайт Омана ↗</a><a class="project-back-link" href="https://abudhabi.whitewill.ae/" target="_blank" rel="noopener">Сайт Абу-Даби ↗</a></div>
-          </div>
-        </div>
-      </article>
-      <article class="project-card-flip liquid-glass fade-up">
-        <div class="project-card-inner">
-          <div class="project-card-front">
-            <div class="project-img">
-              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild3664-3536-4932-b436-653238643063/abudhabi-development.gif">
-              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
-            </div>
-            <div class="project-info">
-              <h3>Поиск и фильтры в каталоге недвижимости</h3>
-              <p>Как помочь покупателям быстрее найти нужный тип недвижимости и перейти из каталога в карточку объекта?</p>
-              <strong class="project-metric">+50% к конверсии в просмотр объекта</strong>
-              <div class="project-tags"><span>Whitewill</span><span>UX</span><span>Product</span></div>
-            </div>
-          </div>
-          <div class="project-card-back liquid-glass-strong" inert>
-            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-            <h3>Поиск и фильтры в каталоге недвижимости</h3>
-            <div class="project-back-label">Задача</div>
-            <p class="project-back-result">Понять, почему посетители уходят из каталога, не открыв ни одного предложения.</p>
-            <div class="project-back-label">Моя роль</div>
-            <ul class="project-back-list">
-              <li>Проанализировала путь пользователя и заметила сложности на этапе выбора типа недвижимости.</li>
-              <li>Предложила изменить логику фильтров и проверила гипотезу с командой до релиза.</li>
-              <li>Организовала запуск и оценила, как часто пользователи переходят от выдачи к просмотру объекта.</li>
-            </ul>
-            <div class="project-back-label">Результат</div>
-            <p class="project-back-result">После обновления фильтров конверсия из каталога в просмотр карточки объекта выросла на 50%.</p>
-            <div class="project-links"><a class="project-back-link" href="https://abudhabi.whitewill.ae/ru/developments" target="_blank" rel="noopener">Открыть каталог ↗</a></div>
-          </div>
-        </div>
-      </article>
-      <article class="project-card-flip liquid-glass fade-up">
-        <div class="project-card-inner">
-          <div class="project-card-front">
-            <div class="project-img">
-              <div class="diagram ai" aria-hidden="true"><span>Как подобрать решение?</span><b>AI smart search</b><span>Ответ с источником ↗</span></div>
-              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
-            </div>
-            <div class="project-info">
-              <h3>AI smart search для корпоративного сайта</h3>
-              <p>Как помочь клиенту найти точную характеристику продукта, если она спрятана в технической документации?</p>
-              <strong class="project-metric">Поиск по сайту и 3 форматам документов</strong>
-              <div class="project-tags"><span>Рубитех</span><span>AI</span><span>Поиск</span></div>
-            </div>
-          </div>
-          <div class="project-card-back liquid-glass-strong" inert>
-            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-            <h3>AI smart search для корпоративного сайта</h3>
-            <div class="project-back-label">Задача</div>
-            <p class="project-back-result">Объединить поиск по страницам сайта, PDF, таблицам Excel и документам Word. Научить помощника учитывать, что нужно клиенту — уточнить параметр или подобрать решение.</p>
-            <div class="project-back-label">Моя роль</div>
-            <ul class="project-back-list">
-              <li>Курировала работу внешнего подрядчика по разработке и внедрению AI-поиска.</li>
-              <li>Подбирала языковую модель с учётом качества ответов и стоимости запросов, определяла лимиты использования и управляла бюджетом проекта.</li>
-              <li>Разработала метапромпт, определяющий логику и структуру ответов для разных пользовательских сценариев.</li>
-              <li>Спроектировала систему обучения AI-ассистента, определила источники и логику обновления базы знаний.</li>
-              <li>Тестировала точность и релевантность ответов, формировала требования к доработкам.</li>
-            </ul>
-            <div class="project-back-label">Результат</div>
-            <p class="project-back-result">Для запросов о характеристиках задала формат ответа с точным значением и ссылкой на документ. Для подбора решения предусмотрела переход к расчёту или консультации.</p>
-          </div>
-        </div>
-      </article>
-      <article class="project-card-flip liquid-glass fade-up">
-        <div class="project-card-inner">
-          <div class="project-card-front">
-            <div class="project-img">
-              <img loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild6163-3139-4336-a637-303033393230/new-penthouse.png">
-              <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Показать детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
-            </div>
-            <div class="project-info">
-              <h3>Лендинг пентхаусов в Москве</h3>
-              <p>Как привлечь покупателей, которые ищут именно пентхаус в новостройке Москвы?</p>
-              <strong class="project-metric">4,08% конверсия в заявку</strong>
-              <div class="project-tags"><span>Whitewill</span><span>Landing</span><span>Москва</span></div>
-            </div>
-          </div>
-          <div class="project-card-back liquid-glass-strong" inert>
-            <button type="button" class="project-open liquid-glass-strong flip-toggle" aria-label="Скрыть детали проекта"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-            <h3>Лендинг пентхаусов в Москве</h3>
-            <div class="project-back-label">Задача</div>
-            <p class="project-back-result">Разработать рекламный лендинг для покупателей пентхаусов в новых домах Москвы.</p>
-            <div class="project-back-label">Моя роль</div>
-            <ul class="project-back-list">
-              <li>Сформулировала призывы к действию (CTA) для покупателей пентхаусов.</li>
-              <li>Собрала структуру лендинга и выстроила путь пользователя от первого экрана до заявки с учётом каждого CTA.</li>
-              <li>Курировала работу дизайнеров и команды контента.</li>
-            </ul>
-            <div class="project-back-label">Результат</div>
-            <p class="project-back-result">Конверсия посетителей лендинга в заявку составила 4,08%.</p>
-            <div class="project-links"><a class="project-back-link" href="https://penthouse-msk.ww.estate/" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<div class="footer-pixel-zone">
-  <img class="footer-texture" loading="lazy" decoding="async" alt="" src="https://static.tildacdn.com/tild6236-3330-4034-a565-396435623962/image_1422.png">
-<section class="page" id="contact" style="padding-top:0;padding-bottom:60px;">
-  <div class="container">
-    <div class="contact-card liquid-glass">
-      <div class="eyebrow" style="justify-content:center;width:100%;">Контакты</div>
-      <h2 class="headline">Готовы обсудить проект?</h2>
-      <p class="lede">Открыта к новым проектам и предложениям. Напишите любым удобным способом</p>
-      <div class="contact-buttons">
-        <a class="btn-primary" href="https://t.me/kudkudad" target="_blank" rel="noopener">Написать в TG</a>
-        <a class="btn-secondary liquid-glass" href="mailto:pikonogorova@gmail.com">Написать на почту</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="footer-inner">
-    <span>© 2026 Полина Коногорова</span>
-    <span><a href="mailto:pikonogorova@gmail.com">pikonogorova@gmail.com</a> · <a href="https://t.me/kudkudad" target="_blank" rel="noopener">Telegram</a></span>
-  </div>
-</footer>
+        <button class="btn btn--float btn--icon" type="button" data-sound aria-pressed="false" aria-label="Звук"><svg class="icon i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6a8.4 8.4 0 0 1 0 12"/></svg><svg class="icon i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+        <button class="btn btn--float menu-open" type="button" data-menu aria-label="Открыть меню"><i></i></button>
+      </nav>
+  </header>
 </div>
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script>
-window.addEventListener("DOMContentLoaded", function(){
-  // GSAP parallax on the hero head image, following the cursor.
-  if(typeof gsap === 'undefined') return;
-  var head = document.getElementById('heroHeadWrap');
-  if(!head) return;
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduceMotion) return;
+<main id="main">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1 class="t-display">Развиваю B2B и B2C веб-продукты, которые помогают бизнесу выходить на новые рынки, привлекать клиентов и автоматизировать процессы</h1>
+      <div class="row">
+        <a class="btn btn--light" href="#projects">Смотреть проекты</a>
+        <a class="btn btn--raised" href="https://t.me/kudkudad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5M21 4l-4 16-8-6.5M21 4L9 13.5V20l3.5-4"/></svg>Написать в TG</a>
+      </div>
+    </div>
+    <ul class="hero-facts">
+      <li>Опыт в продуктовом менеджменте: <strong>4 года</strong></li>
+      <li>Реализованных проектов: <strong>50+</strong></li>
+      <li>Live projects: <strong>2</strong></li>
+    </ul>
+  </section>
+</div>
 
-  var hero = document.getElementById('top');
-  var strength = 24;
-  var tiltStrength = 6;
-  var targetX = 0, targetY = 0, currentX = 0, currentY = 0;
-  var targetRotY = 0, targetRotX = 0, currentRotY = 0, currentRotX = 0;
-  var inHero = true;
+<div class="marquee t-marquee">
+  <div class="marquee-track"><ul><li>AI Product Building</li><li>UX Research</li><li>AI</li><li>User Testing</li><li>Product Strategy</li></ul></div>
+  <div class="marquee-stop"><button class="btn btn--icon" type="button" aria-label="Остановить строку"><svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+</div>
 
-  window.addEventListener('mousemove', function(e){
-    if(!inHero) return;
-    var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-    var nx = (e.clientX - cx) / cx, ny = (e.clientY - cy) / cy;
-    targetX = nx * strength;
-    targetY = ny * strength;
-    targetRotY = nx * tiltStrength;
-    targetRotX = -ny * tiltStrength;
-  });
+<section class="block" id="projects">
+  <div class="wrap"><h2 class="t-title">Проекты</h2></div>
+  <div class="carousel" role="group" aria-label="Кейсы">
+      <ul class="carousel-list">
+        <li><a class="case-card tone-sky" href="cases/dubai.html">
+          <img src="images/covers/dubai.webp" alt="" width="1200" height="1620" draggable="false">
+          <h3><b class="case-big">2 500</b> <span>лидов за год на сайте недвижимости в Дубае</span></h3>
+          <p class="meta"><span>Whitewill</span><span>2024</span></p>
+        </a></li>
+        <li><a class="case-card tone-green" href="cases/filters.html">
+          <img src="images/covers/filters.webp" alt="" width="1200" height="1620" draggable="false">
+          <h3><b class="case-big">+50%</b> <span>к конверсии в просмотр объекта: поиск и фильтры в каталоге</span></h3>
+          <p class="meta"><span>Whitewill</span><span>2025</span></p>
+        </a></li>
+        <li><a class="case-card tone-orange">
+          <img src="images/covers/mena.webp" alt="" width="1200" height="1620" draggable="false">
+          <h3><b class="case-big">+27%</b> <span>сессий в Омане: запуск сайтов в Омане и Абу-Даби</span></h3>
+          <p class="meta"><span>Whitewill</span><span>2024</span></p>
+        </a></li>
+        <li><a class="case-card tone-violet">
+          <img src="images/covers/ai-search.webp" alt="" width="1200" height="1620" draggable="false">
+          <h3><b class="case-big is-words">AI Smart Search</b> <span>по сайту и 3 форматам документов</span></h3>
+          <p class="meta"><span>Рубитех</span><span>2026</span></p>
+        </a></li>
+        <li><a class="case-card tone-red">
+          <img src="images/covers/rubytech.webp" alt="" width="1200" height="1620" draggable="false">
+          <h3><b class="case-big is-long">38 страниц</b> <span>на 6 шаблонах: перезапуск корпоративного сайта</span></h3>
+          <p class="meta"><span>Рубитех</span><span>2026</span></p>
+        </a></li>
+        <li><a class="case-card tone-pink">
+          <img src="images/covers/penthouse.webp" alt="" width="1200" height="1620" draggable="false">
+          <h3><b class="case-big">4,08%</b> <span>конверсия в заявку: лендинг пентхаусов в Москве</span></h3>
+          <p class="meta"><span>Whitewill</span><span>2025</span></p>
+        </a></li>
+      </ul>
+      <div class="carousel-bar">
+        <button class="btn btn--light btn--icon" type="button" data-prev aria-label="Предыдущий кейс"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+        <button class="btn btn--light btn--icon btn--open" type="button" data-open aria-label="Открыть кейс"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" stroke-width="1"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg></button>
+        <button class="btn btn--light btn--icon" type="button" data-next aria-label="Следующий кейс"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+      </div>
+      <output class="t-small muted"></output>
+  </div>
+  <div class="wrap">
+      <details class="all">
+        <summary class="link"><span class="off">Все проекты списком</span><span class="on">Свернуть список</span></summary>
+        <ul class="case-list">
+          <li><a class="case-row tone-sky" href="cases/dubai.html"><i></i><b>Классифайд для подбора недвижимости в Дубае</b><span>2 500 лидов за год</span><span class="muted">Whitewill</span><span class="muted">2024</span></a></li>
+          <li><a class="case-row tone-green" href="cases/filters.html"><i></i><b>Поиск и фильтры в каталоге недвижимости</b><span>+50% к конверсии в просмотр объекта</span><span class="muted">Whitewill</span><span class="muted">2025</span></a></li>
+          <li><div class="case-row tone-orange"><i></i><b>Запуск сайтов в Омане и Абу-Даби</b><span>+27% сессий в Омане</span><span class="muted">Whitewill</span><span class="muted">2024</span></div></li>
+          <li><div class="case-row tone-violet"><i></i><b>AI smart search для корпоративного сайта</b><span>Поиск по сайту и 3 форматам документов</span><span class="muted">Рубитех</span><span class="muted">2026</span></div></li>
+          <li><div class="case-row tone-red"><i></i><b>Перезапуск корпоративного сайта</b><span>38 страниц на 6 шаблонах</span><span class="muted">Рубитех</span><span class="muted">2026</span></div></li>
+          <li><div class="case-row tone-pink"><i></i><b>Лендинг пентхаусов в Москве</b><span>4,08% конверсия в заявку</span><span class="muted">Whitewill</span><span class="muted">2025</span></div></li>
+        </ul>
+      </details>
+  </div>
+</section>
 
-  (function tick(){
-    inHero = window.scrollY < hero.offsetHeight;
-    if(!inHero){
-      // Reset target so the head settles back to rest once you scroll away.
-      targetX = 0; targetY = 0; targetRotY = 0; targetRotX = 0;
-    }
-    currentX += (targetX - currentX) * 0.07;
-    currentY += (targetY - currentY) * 0.07;
-    currentRotY += (targetRotY - currentRotY) * 0.07;
-    currentRotX += (targetRotX - currentRotX) * 0.07;
-    gsap.set(head, { x: currentX, y: currentY, rotationY: currentRotY, rotationX: currentRotX, transformPerspective: 600 });
-    requestAnimationFrame(tick);
-  })();
-});
+<section class="block" id="help">
+  <div class="wrap">
+    <h2 class="t-title">Чем помогу</h2>
+    <div class="services">
+      <details class="service">
+        <summary>
+          <h3 class="t-heading">Запускаю веб-продукты, которые приносят результат</h3>
+          <p>Разрабатываю проект на всех этапах: от брифа и roadmap до оценки результатов после запуска.</p>
+          <span class="more"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span class="off">Подробнее</span><span class="on">Свернуть</span></span>
+        </summary>
+        <ul>
+          <li>Управляю жизненным циклом digital-продуктов в B2B и B2C.</li>
+          <li>Проектирую UX/UI: выстраиваю смысловую архитектуру и логику сценариев, чтобы продукт был понятен с первого клика.</li>
+          <li>Встраиваю AI-инструменты в процесс разработки, чтобы команда тратила меньше времени на SEO и контент.</li>
+        </ul>
+      </details>
+      <details class="service">
+        <summary>
+          <h3 class="t-heading">Помогаю продуктам расти</h3>
+          <p>Работаю с воронками продаж: ищу точки кратного роста, провожу A/⁠B-⁠тесты, анализирую метрики.</p>
+          <span class="more"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span class="off">Подробнее</span><span class="on">Свернуть</span></span>
+        </summary>
+        <ul>
+          <li>Выигрываю время командам: оптимизирую воркфлоу в корпоративной CRM, зарелизив фичу с кастомной аналитикой, что освободило менеджерам 1,5 часа в день.</li>
+          <li>Запускаю полезные фичи: работаю с QA, тестирую на проде и бете.</li>
+        </ul>
+      </details>
+      <details class="service">
+        <summary>
+          <h3 class="t-heading">Довожу проекты до результата без сорванных сроков</h3>
+          <p>Веду спринты и бэклог как продакт-оунер, отвечаю за то, чтобы фича доходила до релиза в срок.</p>
+          <span class="more"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span class="off">Подробнее</span><span class="on">Свернуть</span></span>
+        </summary>
+        <ul>
+          <li>Держу команду и заказчика в одном темпе: контролирую сроки и качество на каждом этапе.</li>
+          <li>Довела до релиза доработки внутренней CRM силами команды разработки, не строя систему с нуля.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
 
-(function(){
-  // Scroll-in reveal for the rest of the page.
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){
-        entry.target.classList.add('in-view');
-        io.unobserve(entry.target);
-      }
-    });
-  }, {threshold:0.15});
-  document.querySelectorAll('.pull-up, .fade-up').forEach(function(el){
-    el.classList.add('will-animate');
-    io.observe(el);
-  });
+<div class="wrap">
+  <section class="contact" id="contacts">
+    <div>
+      <h2 class="t-title">Давайте работать вместе</h2>
+      <p>Открыта к новым проектам и предложениям. Напишите любым удобным способом</p>
+      <div class="row">
+        <a class="btn btn--light" href="https://t.me/kudkudad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5M21 4l-4 16-8-6.5M21 4L9 13.5V20l3.5-4"/></svg>Написать в TG</a>
+        <a class="btn btn--raised" href="mailto:pikonogorova@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 8l8 6 8-6"/></svg>Написать на почту</a>
+      </div>
+    </div>
+    <canvas class="mascot" role="img" aria-label="Маскот: стеклянная капля"></canvas>
+  </section>
+</div>
+</main>
 
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-who">
+      <p class="t-card">Полина Коногорова</p>
+      <p class="footer-sub">Web Product Manager, AI Product Builder</p>
+    </div>
+    <nav aria-label="Разделы в подвале">
+      <p class="footer-sub">Разделы</p>
+      <ul>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#help">Чем помогу</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-sub">Связаться</p>
+      <ul>
+        <li><a href="https://t.me/kudkudad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5M21 4l-4 16-8-6.5M21 4L9 13.5V20l3.5-4"/></svg>Telegram</a></li>
+        <li><a href="mailto:pikonogorova@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 8l8 6 8-6"/></svg>Почта</a></li>
+      </ul>
+    </div>
+    <div class="footer-end"><span>2026</span><a href="#top">Наверх<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+</footer>
 
-  // The cover and its arrow open the same details.
-  document.querySelectorAll('.project-card-front').forEach(function(front){
-    front.addEventListener('click',function(e){
-      if(!e.target.closest('button')) front.querySelector('.flip-toggle').click();
-    });
-  });
-  // ---------- project card flip ----------
-  document.querySelectorAll('.flip-toggle').forEach(function(btn){
-    btn.addEventListener('click', function(e){
-      e.preventDefault();
-      var card = btn.closest('.project-card-flip');
-      var flipped = card.classList.toggle('is-flipped');
-      var front = card.querySelector('.project-card-front');
-      var back = card.querySelector('.project-card-back');
-      front.inert = flipped;
-      back.inert = !flipped;
-      (flipped ? back : front).querySelector('.flip-toggle').focus({preventScroll:true});
-    });
-  });
-
-})();</script>
-<script>
-for(const video of document.querySelectorAll('video[data-src]')){
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let visible=false;
- function update(){
-   if(!visible||motion.matches||document.hidden||video.closest(".is-flipped")){video.pause();return}
-   if(!video.hasAttribute('src'))video.src=video.dataset.src;
-   video.play().catch(()=>{});
- }
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()},{threshold:0.1}).observe(video);
- document.addEventListener('visibilitychange',update);
- video.closest('.project-card-flip')?.addEventListener('click',update);
- motion.addEventListener?.('change',update);
-}
-</script>
-</body></html>
+<script src="js/site.js"></script>
+</body>
+</html>
