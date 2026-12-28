@@ -139,7 +139,7 @@ a{color:inherit}
 .case-big.is-words{max-width:300px;font-size:56px;line-height:52px;white-space:normal}
 
 /* Карусель: без скрипта или WebGL это обычная лента */
-.carousel{--card-w:400px;--card-h:540px;position:relative}
+.carousel{--card-w:400px;--card-h:500px;position:relative}
 .carousel-list{display:flex;gap:var(--space-30);overflow-x:auto;padding:var(--space-30);scroll-snap-type:x mandatory}
 .carousel-list li{flex:none;scroll-snap-align:center}
 .carousel.is-on .carousel-list{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
