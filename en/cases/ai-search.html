@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI smart search for a corporate website | Polina Konogorova</title>
+<meta name="description" content="An AI assistant that answers product questions and shows where each answer came from. Here’s how I chose the scenarios, the model, and the way to test it.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI smart search for a corporate website | Polina Konogorova">
+<meta property="og:description" content="An AI assistant that answers product questions and shows where each answer came from. Here’s how I chose the scenarios, the model, and the way to test it.">
+<meta property="og:url" content="https://polinakonogorova.github.io/en/cases/ai-search.html">
+<meta property="og:image" content="https://polinakonogorova.github.io/images/og-ai-search-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://polinakonogorova.github.io/en/cases/ai-search.html">
+<link rel="alternate" hreflang="ru" href="https://polinakonogorova.github.io/cases/ai-search.html">
+<link rel="alternate" hreflang="en" href="https://polinakonogorova.github.io/en/cases/ai-search.html">
+<link rel="alternate" hreflang="x-default" href="https://polinakonogorova.github.io/cases/ai-search.html">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css?v=9">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<dialog class="menu" aria-label="Menu">
+  <button class="btn btn--float menu-close" type="button" aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <canvas class="mascot" role="img" aria-label="Mascot: a glass droplet"></canvas>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#help">What I do</a>
+  <a href="#contacts">Contact</a>
+</dialog>
+
+<div class="wrap">
+  <header class="header">
+      <a class="intro" href="../index.html">
+        <img src="../../images/portrait.webp" alt="Portrait of Polina Konogorova" width="72" height="72">
+        <div>
+          <p class="t-card">Polina Konogorova</p>
+          <p class="t-small muted">Web Product Manager, AI Product Builder</p>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <div class="menu-bar">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#help">What I do</a>
+          <a href="#contacts">Contact</a>
+        </div>
+        <div class="lang" role="group" aria-label="Language"><a href="../../cases/ai-search.html" hreflang="ru" lang="ru" aria-label="RU, русская версия">RU</a><span aria-current="true">EN</span></div>
+        <button class="btn btn--float btn--icon" type="button" data-sound aria-pressed="false" aria-label="Sound"><svg class="icon i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6a8.4 8.4 0 0 1 0 12"/></svg><svg class="icon i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+        <button class="btn btn--float menu-open" type="button" data-menu aria-label="Open menu"><i></i></button>
+      </nav>
+  </header>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <article class="case">
+  <header class="case-header">
+    <a class="link back" href="../index.html#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>All projects</a>
+    <div>
+      <h1 class="t-title">AI smart search for a corporate website</h1>
+      <p class="t-lead">An AI assistant that answers product questions and shows where each answer came from. Here’s how I chose the scenarios, the model, and the way to test it.</p>
+    </div>
+    <div class="stack">
+      <p>Toolkit</p>
+      <ul><li>RAG</li><li>JTBD</li><li>User stories</li><li>Miro</li><li>Claude Code</li><li>Git</li><li>PostHog</li><li>Jira</li></ul>
+    </div>
+    <dl class="facts">
+      <div><dt>Company</dt><dd>B2B, IT</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Focus</dt><dd>AI, search</dd></div>
+    </dl>
+    <img class="cover" src="../../images/covers/en/ai-search-wide.webp" width="2560" height="960" alt="" fetchpriority="high">
+  </header>
+
+  <div class="sections">
+    <section class="case-section">
+      <h2 class="t-heading">The challenge</h2>
+      <div>
+        <p>The company sells complex B2B products. People needed an easier way to find information about them, and UX alone couldn’t get us there.</p>
+        <p>Just adding a chat to the site isn’t enough. We had to decide which questions it answers, why anyone should trust the answer, and what they do next.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">My role</h2>
+      <div>
+        <p>I owned the search logic, model selection, answer quality, and the UX of this section.</p>
+        <p>I worked with engineering, design, the brand team, and other departments.</p>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">Key decisions</h2>
+      <div>
+        <ul>
+          <li><strong>Two scenarios, not one.</strong> Some people need an exact spec. Others don’t know yet which solution is right for them. A short answer is enough for the first group, while the second needs a next step, like a quote or a consultation. So the assistant handles them differently.</li>
+          <li><strong>A link to the source.</strong> With a complex product, people want to double-check the answer. So next to an exact value, the assistant shows the document it came from. That also makes the knowledge base easier for the team to maintain.</li>
+          <li><strong>A model picked on quality and cost.</strong> I compared the cost of requests as well as the answers, looking for an option that was good enough without getting too expensive.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2 class="t-heading">How I tested quality</h2>
+      <div>
+        <p>First I defined what a good answer looks like, based on business goals and stakeholder interviews.</p>
+        <p>Then I turned that into test questions and criteria. Some answers were checked with code, and others were scored by another model (an LLM judge).</p>
+        <p>After the release, I gathered feedback and looked at whether people got their answer right away or had to ask for more.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="steps">
+    <h2 class="t-heading">How the search works</h2>
+    <ol>
+      <li><span class="t-small muted">1</span><h3 class="t-card">Question</h3><p>“How do I choose a solution?”</p></li>
+      <li><span class="t-small muted">2</span><h3 class="t-card">Knowledge base</h3><p>Website pages and product documents.</p></li>
+      <li><span class="t-small muted">3</span><h3 class="t-card">Answer</h3><p>An exact value or a clear next step.</p></li>
+      <li><span class="t-small muted">4</span><h3 class="t-card">Source</h3><p>A link to the document with that data.</p></li>
+    </ol>
+  </section>
+
+  <section class="steps">
+    <h2 class="t-heading">Two answer scenarios</h2>
+    <ul class="is-two">
+      <li><h3 class="t-card">Checking a spec</h3><p>The assistant gives the exact value and a link to the document.</p></li>
+      <li><h3 class="t-card">Choosing a solution</h3><p>The assistant suggests getting a quote or a consultation.</p></li>
+    </ul>
+  </section>
+
+  <div class="sections">
+    <section class="case-section">
+      <h2 class="t-heading">The outcome</h2>
+      <div>
+        <p>The assistant is live. Finding product information is now almost a third faster, based on usability tests and heatmaps.</p>
+      </div>
+    </section>
+  </div>
+
+  <a class="next" style="--next:#b02415" href="corporate-site.html">
+    <div>
+      <p>Next case</p>
+      <h2 class="t-title">Relaunching a B2B company’s website</h2>
+      <p>A structure built around customer needs</p>
+    </div>
+    <img src="../../images/covers/corporate-site.webp" width="1200" height="1620" alt="" loading="lazy">
+  </a>
+  </article>
+</div>
+
+<div class="wrap">
+  <section class="contact" id="contacts">
+    <div>
+      <h2 class="t-title">Let’s work together</h2>
+      <p>I’m open to new projects and offers. Reach out whichever way is easiest for you.</p>
+      <div class="row">
+        <a class="btn btn--light" href="https://t.me/kudkudad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5M21 4l-4 16-8-6.5M21 4L9 13.5V20l3.5-4"/></svg>Message on Telegram</a>
+        <a class="btn btn--raised" href="mailto:pikonogorova@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 8l8 6 8-6"/></svg>Send an email</a>
+      </div>
+    </div>
+    <canvas class="mascot" role="img" aria-label="Mascot: a glass droplet"></canvas>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-who">
+      <p class="t-card">Polina Konogorova</p>
+      <p class="footer-sub">Web Product Manager, AI Product Builder</p>
+    </div>
+    <nav aria-label="Footer sections">
+      <p class="footer-sub">Sections</p>
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#help">What I do</a></li>
+        <li><a href="#contacts">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-sub">Get in touch</p>
+      <ul>
+        <li><a href="https://t.me/kudkudad" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.5M21 4l-4 16-8-6.5M21 4L9 13.5V20l3.5-4"/></svg>Telegram</a></li>
+        <li><a href="mailto:pikonogorova@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M4 8l8 6 8-6"/></svg>Email</a></li>
+      </ul>
+    </div>
+    <div class="footer-end"><span>2026</span><a href="#top">Back to top<svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+</footer>
+
+<script src="../../js/site.js?v=10"></script>
+</body>
+</html>
