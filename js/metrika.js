@@ -1,15 +1,15 @@
 /* Яндекс Метрика: счётчик и цели, один файл на все страницы. */
 (function () {
-  var ID = 0; // номер счётчика; пока 0, ничего не загружается и не отправляется
-  if (!ID || location.hostname !== 'polinakonogorova.github.io') return; // локальные просмотры не считаем
+  var ID = 116305246; // номер счётчика
+  if (location.hostname !== 'polinakonogorova.github.io') return; // локальные просмотры не считаем
 
   window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
   window.ym.l = Date.now();
   var tag = document.createElement('script');
   tag.async = true;
-  tag.src = 'https://mc.yandex.ru/metrika/tag.js';
+  tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + ID;
   document.head.appendChild(tag);
-  window.ym(ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  window.ym(ID, 'init', { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
 
   // Цели типа «JavaScript-событие», идентификаторы те же, что в настройках счётчика
   document.addEventListener('click', function (e) {
