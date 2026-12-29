@@ -53,7 +53,7 @@ img::selection{background:transparent}
 .btn:active{transform:scale(.97)}
 .btn--light{background:var(--surface)}
 .btn--icon{width:60px;padding:0}
-.btn--float,.btn--raised,.menu-bar,.service,.result{border:1px solid var(--edge);background:var(--ground);box-shadow:var(--shadow-float)}
+.btn--float,.btn--raised,.menu-bar,.lang,.service,.result{border:1px solid var(--edge);background:var(--ground);box-shadow:var(--shadow-float)}
 .btn--light:hover,.btn--raised:hover{background:var(--ink);color:var(--ground)}
 .btn--float{min-height:48px;padding:0}
 .btn--float.btn--icon{width:48px}
@@ -74,6 +74,11 @@ img::selection{background:transparent}
 .menu-open i,.menu-open i::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}
 .menu-open i{position:relative;top:-3px}
 .menu-open i::after{content:"";position:absolute;top:6px}
+/* Переключатель языков */
+.lang{display:flex;align-items:center;height:48px;padding:3px;border-radius:var(--radius);font-size:16px;font-weight:600}
+.lang>*{display:grid;place-items:center;min-width:44px;height:40px;padding-inline:var(--space-8);border-radius:var(--radius);color:var(--ink-muted);text-decoration:none;transition:color var(--duration-fast) var(--ease)}
+.lang a:hover{color:var(--ink)}
+.lang [aria-current]{background:var(--surface);color:var(--ink)}
 [data-sound][aria-pressed=false] .i-on,[data-sound][aria-pressed=true] .i-off{display:none}
 
 /* Меню на телефоне */
@@ -256,6 +261,10 @@ img::selection{background:transparent}
   .service summary{min-height:0}
   .services{grid-template-columns:1fr}
 }
+@media (max-width:900px){
+  .menu-bar{display:none}
+  .menu-open{display:inline-flex}
+}
 @media (max-width:760px){
   .t-title{font-size:32px;line-height:37px}
   .t-heading{font-size:24px;line-height:30px}
@@ -265,12 +274,13 @@ img::selection{background:transparent}
   .wrap{padding-inline:var(--space-16)}
   .header{padding-block:var(--space-16);gap:2px;min-height:104px}
   .nav{gap:var(--space-4)}
-  .menu-bar{display:none}
-  .menu-open{display:inline-flex}
+  /* в шапке телефона места нет, поэтому языки стоят под ней справа */
+  .header{position:relative}
+  .lang{position:absolute;z-index:1;right:0;top:100%}
   .intro{gap:var(--space-8)}
   .intro img{width:52px;height:52px}
   .intro .t-card{font-size:18px;line-height:24px;white-space:nowrap}
-  .hero{grid-template-columns:minmax(0,1fr);padding-block:clamp(24px,100svh - 580px,160px) var(--space-48)}
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:clamp(64px,100svh - 580px,160px) var(--space-48)}
   .hero .row{margin-top:var(--space-24)}
   .hero .row .btn,.contact .row .btn{flex:1 1 100%}
   .hero-facts{margin-top:0;font-size:16px;line-height:24px}
@@ -285,7 +295,7 @@ img::selection{background:transparent}
   .case-big.is-words{font-size:42px;line-height:40px}
   .service{border-radius:var(--radius)}
   .case{gap:var(--space-48);padding-bottom:var(--space-48)}
-  .case-header{margin-top:var(--space-30)}
+  .case-header{margin-top:2px}
   .facts{gap:var(--space-16) var(--space-30);margin-block:var(--space-48) var(--space-48)}
   .stack{margin-bottom:var(--space-30)}
   .cover{height:300px}

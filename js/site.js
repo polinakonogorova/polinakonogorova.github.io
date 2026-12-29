@@ -1,5 +1,9 @@
 /* Поведение сайта: звук, меню, бегущая строка, карусель, маскот, загрузка. Без библиотек. */
 (function () {
+  // Тексты, которые ставит скрипт, на языке страницы
+  var T = document.documentElement.lang === 'en'
+    ? { play: 'Resume the ticker', pause: 'Pause the ticker', of: ' of ', soon: ', case study coming soon', soonTitle: 'Case study coming soon: ', open: 'Open case: ', glyphs: 'Case 1' }
+    : { play: 'Запустить строку', pause: 'Остановить строку', of: ' из ', soon: ', страница кейса готовится', soonTitle: 'Страница кейса готовится: ', open: 'Открыть кейс: ', glyphs: 'Кейс 1' };
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var soundOn = false, muted = false; // muted: посетитель сам выключил звук
   var base = document.currentScript.src;
@@ -60,7 +64,7 @@
     var btn = el.querySelector('.marquee-stop button');
     btn.addEventListener('click', function () {
       var paused = el.classList.toggle('is-paused');
-      btn.setAttribute('aria-label', paused ? 'Запустить строку' : 'Остановить строку');
+      btn.setAttribute('aria-label', paused ? T.play : T.pause);
       btn.blur();
     });
   }
@@ -127,7 +131,7 @@
       var f = getComputedStyle(node.parentElement);
       x.font = f.fontWeight + ' ' + f.fontSize + ' ' + f.fontFamily; x.fillStyle = f.color;
       if ('letterSpacing' in x) x.letterSpacing = f.letterSpacing === 'normal' ? '0px' : f.letterSpacing;
-      var m = x.measureText('Н'), lines = [];
+      var m = x.measureText('H'), lines = [];
       for (var i = 0; i < node.length; i++) {
         range.setStart(node, i); range.setEnd(node, i + 1);
         var r = range.getBoundingClientRect(), last = lines[lines.length - 1];
@@ -206,10 +210,10 @@
       var now = Math.round(pos);
       if (now !== last) { last = now; swipe(); }
       var card = links[mod(now)], soon = !card.hasAttribute('href'), title = card.querySelector('h3').textContent.replace(/\s+/g, ' ');
-      var note = mod(now) + 1 + ' из ' + n + (soon ? ', страница кейса готовится' : '');
+      var note = mod(now) + 1 + T.of + n + (soon ? T.soon : '');
       if (out.textContent !== note) out.textContent = note;
       open.setAttribute('aria-disabled', soon);
-      open.setAttribute('aria-label', soon ? 'Страница кейса готовится: ' + title : 'Открыть кейс: ' + title);
+      open.setAttribute('aria-label', (soon ? T.soonTitle : T.open) + title);
     }
 
     function frame() {
@@ -273,7 +277,7 @@
     window.addEventListener('pointercancel', function () { if (drag) { drag = null; go(Math.round(pos)); } });
 
     // Снимки делаем, когда готовы шрифт и рисунки. Если браузер запретит, остаётся лента.
-    Promise.all([document.fonts.load('600 24px Manrope', 'Кейс 1'), document.fonts.load('500 18px Manrope', 'Кейс 1')]
+    Promise.all([document.fonts.load('600 24px Manrope', T.glyphs), document.fonts.load('500 18px Manrope', T.glyphs)]
       .concat(links.map(function (a) { return a.querySelector('img').decode(); }))).then(function () {
       root.insertBefore(caps, bar); root.insertBefore(view, bar); root.appendChild(ring); root.classList.add('is-on');
       build();
@@ -415,6 +419,8 @@
     });
   }
 
+  // Смена языка не сбивает раздел, который открыт по ссылке
+  document.querySelectorAll('.lang a').forEach(function (a) { a.addEventListener('click', function () { a.hash = location.hash; }); });
   try { var saved = sessionStorage.getItem('sound'); if (saved) setSound(saved === 'on'); } catch (e) {}
   document.querySelectorAll('[data-sound]').forEach(sound);
   document.querySelectorAll('[data-menu]').forEach(menu);
